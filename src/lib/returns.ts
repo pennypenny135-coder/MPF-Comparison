@@ -91,6 +91,20 @@ export function generateDefaultPeriods(years: number[]): ReturnPeriod[] {
   return periods;
 }
 
+// ─── Generate monthly YTD periods ────────────────────────────────────────────
+/** 由 dataset 的 monthlyYtdKeys 生成月度期間，每个 key 一個 ReturnPeriod。 */
+export function generateMonthlyPeriods(monthlyKeys: string[]): ReturnPeriod[] {
+  return [...monthlyKeys].sort((a, b) => a.localeCompare(b)).map((key) => {
+    const [y, m] = key.split("-").map(Number);
+    return {
+      startYear: y,
+      endYear: y,
+      monthKey: key,
+      label: `${y}年${m}月`,
+    };
+  });
+}
+
 // ─── Build period label ───────────────────────────────────────────────────────
 export function buildPeriodLabel(startYear: number, endYear: number): string {
   if (startYear === endYear) return `${startYear} 年`;
@@ -99,6 +113,7 @@ export function buildPeriodLabel(startYear: number, endYear: number): string {
 }
 
 export function periodKey(period: ReturnPeriod): string {
+  if (period.monthKey) return `M:${period.monthKey}`;
   return `${period.startYear}-${period.endYear}`;
 }
 
@@ -130,6 +145,12 @@ export function enrichFundsWithMultiPeriodReturns(
     const returnsByPeriod: Record<string, number | null> = {};
 
     for (const period of periods) {
+      if (period.monthKey) {
+        // 月度 YTD：直接由 monthlyYtdReturns 取值，不再計年化
+        const val = record.monthlyYtdReturns?.[period.monthKey] ?? null;
+        returnsByPeriod[periodKey(period)] = val;
+        continue;
+      }
       const years = period.endYear - period.startYear + 1;
       const cumReturn = calculateCumulativeReturn(
         record.annualReturns,
@@ -145,16 +166,20 @@ export function enrichFundsWithMultiPeriodReturns(
     let primaryCumReturn: number | null = null;
     let primaryAnnualizedReturn: number | null = null;
     if (primaryPeriod) {
-      const years = primaryPeriod.endYear - primaryPeriod.startYear + 1;
-      primaryCumReturn = calculateCumulativeReturn(
-        record.annualReturns,
-        primaryPeriod.startYear,
-        primaryPeriod.endYear
-      );
-      primaryAnnualizedReturn =
-        primaryCumReturn !== null
-          ? calculateAnnualizedReturn(primaryCumReturn, years)
-          : null;
+      if (primaryPeriod.monthKey) {
+        primaryCumReturn = record.monthlyYtdReturns?.[primaryPeriod.monthKey] ?? null;
+      } else {
+        const years = primaryPeriod.endYear - primaryPeriod.startYear + 1;
+        primaryCumReturn = calculateCumulativeReturn(
+          record.annualReturns,
+          primaryPeriod.startYear,
+          primaryPeriod.endYear
+        );
+        primaryAnnualizedReturn =
+          primaryCumReturn !== null
+            ? calculateAnnualizedReturn(primaryCumReturn, years)
+            : null;
+      }
     }
 
     const periodReturn =

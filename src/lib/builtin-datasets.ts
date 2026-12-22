@@ -14,6 +14,8 @@ export interface BuiltinDatasetDef {
   fileName: string;
   url: string;
   note?: string;
+  /** 預設檢視模式：monthly 會自動載入所有月度 YTD 期間。 */
+  defaultView?: "annual" | "monthly";
 }
 
 export const BUILTIN_DATASETS: BuiltinDatasetDef[] = [
@@ -29,7 +31,8 @@ export const BUILTIN_DATASETS: BuiltinDatasetDef[] = [
     label: "2026 年 1–11 月",
     fileName: "2026-01-11.xlsx",
     url: "/data/2026-01-11.xlsx",
-    note: "保留 2021–2025 曆年回報，並加入 2026 年 1–11 月同期回報（11 個月期間，非完整年度）。",
+    note: "保留 2021–2025 曆年回報，並加入 2026 年 1–11 月每月年初至今回報（每月價格 ÷ 1 月價格 − 1）。",
+    defaultView: "monthly",
   },
 ];
 

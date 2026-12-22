@@ -126,6 +126,9 @@ function detectYearColumns(headers: string[]): YearColumn[] {
     const header = headers[i];
     const normalized = normalizeHeader(header);
 
+    // 月度 YTD 欄（例如 "每月YTD回報 (%) - 2026-03"）不算年度欄
+    if (/ytd/.test(normalized) || /\b(19|20)\d{2}-\d{1,2}\b/.test(header)) continue;
+
     // Check if it's a return-related column
     const isReturnCol = RETURN_KEYWORDS.some((kw) =>
       normalized.includes(kw.toLowerCase())
@@ -146,6 +149,33 @@ function detectYearColumns(headers: string[]): YearColumn[] {
   }
 
   return yearCols.sort((a, b) => a.year - b.year);
+}
+
+// ─── Detect monthly YTD columns ──────────────────────────────────────────────
+interface MonthColumn {
+  key: string; // "YYYY-MM"
+  colIndex: number;
+}
+
+function detectMonthlyYtdColumns(headers: string[]): MonthColumn[] {
+  const monthCols: MonthColumn[] = [];
+  const seen = new Set<string>();
+
+  for (let i = 0; i < headers.length; i++) {
+    const header = headers[i];
+    const normalized = normalizeHeader(header);
+    // 必要條件：含 YTD + 年月格式 (2026-03 或 2026年3月)
+    if (!normalized.includes("ytd")) continue;
+    const m = header.match(/\b((?:19|20)\d{2})\s*[-/年]\s*(\d{1,2})/);
+    if (!m) continue;
+    const key = `${m[1]}-${m[2].padStart(2, "0")}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      monthCols.push({ key, colIndex: i });
+    }
+  }
+
+  return monthCols.sort((a, b) => a.key.localeCompare(b.key));
 }
 
 // ─── Parse date ───────────────────────────────────────────────────────────────
@@ -262,7 +292,8 @@ export async function parseExcelFile(
 
   // Detect year columns
   const yearColumns = detectYearColumns(headers);
-  if (yearColumns.length === 0) {
+  const monthColumns = detectMonthlyYtdColumns(headers);
+  if (yearColumns.length === 0 && monthColumns.length === 0) {
     return {
       dataset: null,
       error:
@@ -350,6 +381,16 @@ export async function parseExcelFile(
       );
     }
 
+    // Parse monthly YTD returns
+    const monthlyYtdReturns: Record<string, number | null> = {};
+    for (const mc of monthColumns) {
+      monthlyYtdReturns[mc.key] = parseNullableNumber(
+        row[mc.colIndex],
+        warnings,
+        `第 ${headerRowIndex + rowIdx + 2} 行, ${mc.key} 每月YTD回報`
+      );
+    }
+
     const record: FundRecord = {
       id: `${rowIdx}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       scheme: getCellStr(colIdx.scheme),
@@ -382,6 +423,7 @@ export async function parseExcelFile(
             )
           : null,
       annualReturns,
+      monthlyYtdReturns: monthColumns.length > 0 ? monthlyYtdReturns : undefined,
       sourceRowNumber: headerRowIndex + rowIdx + 2,
     };
 
@@ -398,6 +440,7 @@ export async function parseExcelFile(
   }
 
   const years = yearColumns.map((yc) => yc.year).sort((a, b) => a - b);
+  const monthlyYtdKeys = monthColumns.map((mc) => mc.key).sort((a, b) => a.localeCompare(b));
 
   const dataset: Dataset = {
     fileName,
@@ -408,6 +451,7 @@ export async function parseExcelFile(
     records,
     warnings: warnings.slice(0, 50), // limit warnings
     isSample: false,
+    monthlyYtdKeys: monthlyYtdKeys.length > 0 ? monthlyYtdKeys : undefined,
   };
 
   return {
