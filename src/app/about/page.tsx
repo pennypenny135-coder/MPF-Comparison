@@ -32,13 +32,19 @@ export default function AboutPage() {
             <li className="flex items-start gap-2">
               <span className="text-blue-900 mt-0.5">•</span>
               <span>
-                資料來源為使用者自行上傳的 Excel 檔案。App 不直接訪問 MPFA 網站。
+                App 提供多個內置資料集（以分頁切換），資料由強積金計劃管理局（MPFA）基金資料表整理而成。每個新報告期會新增一個分頁。App 不直接訪問 MPFA 網站。
               </span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-blue-900 mt-0.5">•</span>
               <span>
-                提供的 Sample Excel 格式參考自強積金計劃管理局（MPFA）基金資料表。
+                「2026 年 1–11 月」分頁的 2026 回報為 1 月至 11 月的 11 個月同期回報（按月底單位價格計算），並非完整年度回報；其餘年份為完整曆年回報。
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-blue-900 mt-0.5">•</span>
+              <span>
+                使用者亦可自行上傳 Excel 檔案；上傳後的資料儲存於使用者瀏覽器（IndexedDB），不會上傳至任何伺服器。
               </span>
             </li>
             <li className="flex items-start gap-2">

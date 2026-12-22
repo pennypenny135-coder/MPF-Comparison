@@ -126,6 +126,9 @@ function detectYearColumns(headers: string[]): YearColumn[] {
     const header = headers[i];
     const normalized = normalizeHeader(header);
 
+    // 季度欄（例如 "季度回報 (%) - 2026-Q1" / "累積回報 (%) - 2026-Q1-Q4"）不算年度欄
+    if (/季度回報|累積回報/.test(header) || /-(Q\d|Q\d-Q\d)/.test(header)) continue;
+
     // Check if it's a return-related column
     const isReturnCol = RETURN_KEYWORDS.some((kw) =>
       normalized.includes(kw.toLowerCase())
@@ -146,6 +149,55 @@ function detectYearColumns(headers: string[]): YearColumn[] {
   }
 
   return yearCols.sort((a, b) => a.year - b.year);
+}
+
+// ─── Detect quarterly columns ────────────────────────────────────────────────
+interface QuarterColumn {
+  key: string; // "2026-Q1" / "2026-Q2" ... / "2026-CUM"
+  colIndex: number;
+  isCumulative: boolean;
+}
+
+function detectQuarterlyColumns(headers: string[]): QuarterColumn[] {
+  const qCols: QuarterColumn[] = [];
+  const seen = new Set<string>();
+
+  for (let i = 0; i < headers.length; i++) {
+    const header = headers[i];
+    // 季度標題必要條件：含「季度回報」或「累積回報」
+    const isQuarter = /季度回報/.test(header);
+    const isCumulative = /累積回報/.test(header);
+    if (!isQuarter && !isCumulative) continue;
+
+    // 累積回報欄：「累積回報 (%) - 2026-Q1-Q4」→ key = 2026-CUM
+    if (isCumulative) {
+      const ym = header.match(/\b((?:19|20)\d{2})/);
+      if (!ym) continue;
+      const key = `${ym[1]}-CUM`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        qCols.push({ key, colIndex: i, isCumulative: true });
+      }
+      continue;
+    }
+
+    // 單季回報欄：「季度回報 (%) - 2026-Q1」→ key = 2026-Q1
+    const qm = header.match(/\b((?:19|20)\d{2})\s*-\s*Q(\d)/i);
+    if (!qm) continue;
+    const key = `${qm[1]}-Q${qm[2]}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      qCols.push({ key, colIndex: i, isCumulative: false });
+    }
+  }
+
+  // 排序：Q1→Q2→Q3→Q4→CUM
+  const order = (k: string) => {
+    if (k.endsWith("-CUM")) return 99;
+    const m = k.match(/Q(\d)/);
+    return m ? Number(m[1]) : 0;
+  };
+  return qCols.sort((a, b) => order(a.key) - order(b.key));
 }
 
 // ─── Parse date ───────────────────────────────────────────────────────────────
@@ -262,7 +314,8 @@ export async function parseExcelFile(
 
   // Detect year columns
   const yearColumns = detectYearColumns(headers);
-  if (yearColumns.length === 0) {
+  const quarterColumns = detectQuarterlyColumns(headers);
+  if (yearColumns.length === 0 && quarterColumns.length === 0) {
     return {
       dataset: null,
       error:
@@ -350,6 +403,16 @@ export async function parseExcelFile(
       );
     }
 
+    // Parse quarterly returns
+    const quarterlyReturns: Record<string, number | null> = {};
+    for (const qc of quarterColumns) {
+      quarterlyReturns[qc.key] = parseNullableNumber(
+        row[qc.colIndex],
+        warnings,
+        `第 ${headerRowIndex + rowIdx + 2} 行, ${qc.key} ${qc.isCumulative ? "累積回報" : "季度回報"}`
+      );
+    }
+
     const record: FundRecord = {
       id: `${rowIdx}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       scheme: getCellStr(colIdx.scheme),
@@ -382,6 +445,7 @@ export async function parseExcelFile(
             )
           : null,
       annualReturns,
+      quarterlyReturns: quarterColumns.length > 0 ? quarterlyReturns : undefined,
       sourceRowNumber: headerRowIndex + rowIdx + 2,
     };
 
@@ -398,6 +462,7 @@ export async function parseExcelFile(
   }
 
   const years = yearColumns.map((yc) => yc.year).sort((a, b) => a - b);
+  const quarterlyKeys = quarterColumns.map((qc) => qc.key);
 
   const dataset: Dataset = {
     fileName,
@@ -408,6 +473,7 @@ export async function parseExcelFile(
     records,
     warnings: warnings.slice(0, 50), // limit warnings
     isSample: false,
+    quarterlyKeys: quarterlyKeys.length > 0 ? quarterlyKeys : undefined,
   };
 
   return {

@@ -11,6 +11,8 @@ export interface FundRecord {
   riskLevel: number | null;
   fer: number | null;
   annualReturns: Record<number, number | null>;
+  /** 季度回報，key 為 period key（例如 "2026-Q1"、"2026-CUM"）。可選，只有內建 2026 資料集有。 */
+  quarterlyReturns?: Record<string, number | null>;
   sourceRowNumber: number;
 }
 
@@ -23,12 +25,18 @@ export interface Dataset {
   records: FundRecord[];
   warnings: string[];
   isSample?: boolean;
+  /** 資料集包含的季度期間 key 列表（例如 ["2026-Q1",...,"2026-Q4","2026-CUM"]）。 */
+  quarterlyKeys?: string[];
 }
 
 export interface ReturnPeriod {
   startYear: number;
   endYear: number;
   label: string;
+  /** 可選：季度期間。存在時用 quarterKey 由 quarterlyReturns 取值，而非年度回報。 */
+  quarterKey?: string;
+  /** 是否為「累積回報」欄（截至最新季度）。 */
+  isCumulative?: boolean;
 }
 
 export interface FundWithReturn extends FundRecord {
@@ -57,3 +65,4 @@ export interface SortState {
 }
 
 export type ReturnMode = "cumulative" | "annualized";
+export type ViewMode = "annual" | "quarterly";

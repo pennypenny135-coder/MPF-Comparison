@@ -2,46 +2,42 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import {
-  Upload,
-  Download,
-  RefreshCw,
   Database,
   AlertTriangle,
-  BarChart3,
   Info,
-  X,
 } from "lucide-react";
-import { Toaster, toast } from "sonner";
-import type { Dataset, ReturnPeriod, ReturnMode, FundWithReturn } from "@/types/mpf";
+import { Toaster } from "sonner";
+import type { Dataset, ReturnPeriod, ReturnMode, FundWithReturn, ViewMode } from "@/types/mpf";
 import {
   generateDefaultPeriods,
+  generateQuarterlyPeriods,
   enrichFundsWithMultiPeriodReturns,
   getUniqueTrustees,
   getUniqueFundTypes,
   getUniqueRiskLevels,
   getDatasetYearRange,
+  yearLabel,
 } from "@/lib/returns";
 import {
-  saveDataset,
-  loadActiveDataset,
-  clearActiveDataset,
   saveUIPreferences,
   loadUIPreferences,
 } from "@/lib/storage";
-import { parseExcelFile } from "@/lib/excel-parser";
+import {
+  BUILTIN_DATASETS,
+  loadBuiltinDataset,
+  type BuiltinDatasetDef,
+} from "@/lib/builtin-datasets";
 import { FilterPanel } from "@/components/filter-panel";
 import { FundTable } from "@/components/fund-table";
 import { PeriodControls } from "@/components/period-controls";
-import { TrusteeStatsPanel } from "@/components/trustee-stats";
-import { UploadPanel } from "@/components/upload-panel";
 
-const SAMPLE_FILE_URL = "/Sample/Fund_Information_Table_result-2.xlsx";
+const DEFAULT_DATASET_ID = BUILTIN_DATASETS[0].id;
 
 export default function HomePage() {
   const [dataset, setDataset] = useState<Dataset | null>(null);
+  const [activeTabId, setActiveTabId] = useState<string>(DEFAULT_DATASET_ID);
   const [isLoading, setIsLoading] = useState(true);
-  const [showUpload, setShowUpload] = useState(false);
-  const [showStats, setShowStats] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>("annual");
   const [selectedPeriods, setSelectedPeriods] = useState<ReturnPeriod[]>([]);
   const [returnMode, setReturnMode] = useState<ReturnMode>("cumulative");
   const [selectedTrustees, setSelectedTrustees] = useState<string[]>([]);
@@ -49,20 +45,33 @@ export default function HomePage() {
   const [selectedRiskLevels, setSelectedRiskLevels] = useState<number[]>([]);
   const [searchText, setSearchText] = useState("");
 
-  const loadSample = useCallback(async () => {
+  // Switch to a built-in dataset (tab). Uploaded datasets are kept in IndexedDB;
+  // selecting a built-in tab replaces the active view with that dataset.
+  const selectBuiltinTab = useCallback(async (id: string) => {
+    setIsLoading(true);
     try {
-      const res = await fetch(SAMPLE_FILE_URL);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buf = await res.arrayBuffer();
-      const result = await parseExcelFile(buf, "Fund_Information_Table_result-2.xlsx");
-      if (result.dataset) {
-        result.dataset.isSample = true;
-        return result.dataset;
+      const ds = await loadBuiltinDataset(id);
+      if (ds) {
+        const def = BUILTIN_DATASETS.find((d) => d.id === id);
+        const isQuarterly = def?.defaultView === "quarterly" && (ds.quarterlyKeys?.length ?? 0) > 0;
+        setActiveTabId(id);
+        setDataset(ds);
+        setViewMode(isQuarterly ? "quarterly" : "annual");
+        if (isQuarterly) {
+          setSelectedPeriods(generateQuarterlyPeriods(ds.quarterlyKeys!));
+          setReturnMode("cumulative");
+        } else {
+          const defaults = generateDefaultPeriods(ds.years);
+          setSelectedPeriods(defaults.slice(0, 4));
+        }
+        setSelectedTrustees([]);
+        setSelectedFundTypes([]);
+        setSelectedRiskLevels([]);
+        setSearchText("");
       }
-    } catch (e) {
-      console.error("Failed to load sample:", e);
+    } finally {
+      setIsLoading(false);
     }
-    return null;
   }, []);
 
   useEffect(() => {
@@ -71,8 +80,7 @@ export default function HomePage() {
       try {
         const prefs = loadUIPreferences();
         if (prefs.returnMode) setReturnMode(prefs.returnMode);
-        let ds = await loadActiveDataset();
-        if (!ds) ds = await loadSample();
+        const ds = await loadBuiltinDataset(DEFAULT_DATASET_ID);
         if (ds) {
           setDataset(ds);
           const defaults = generateDefaultPeriods(ds.years);
@@ -80,7 +88,7 @@ export default function HomePage() {
             ? prefs.selectedPeriods
                 .map((p) => ({
                   ...p,
-                  label: `${p.startYear === p.endYear ? p.startYear + " 年" : p.startYear + "–" + p.endYear + "（" + (p.endYear - p.startYear + 1) + " 年）"}`,
+                  label: `${p.startYear === p.endYear ? yearLabel(p.startYear) + " 年" : yearLabel(p.startYear) + "–" + yearLabel(p.endYear) + "（" + (p.endYear - p.startYear + 1) + " 年）"}`,
                 }))
                 .filter((p) => ds!.years.includes(p.startYear) && ds!.years.includes(p.endYear))
             : defaults.slice(0, 4);
@@ -96,47 +104,16 @@ export default function HomePage() {
       }
     };
     init();
-  }, [loadSample]);
-
-  const handleConfirmUpload = async (newDataset: Dataset) => {
-    try {
-      await saveDataset(newDataset);
-      setDataset(newDataset);
-      const defaults = generateDefaultPeriods(newDataset.years);
-      setSelectedPeriods(defaults.slice(0, 4));
-      setSelectedTrustees([]);
-      setSelectedFundTypes([]);
-      setSelectedRiskLevels([]);
-      setSearchText("");
-      setShowUpload(false);
-      toast.success(`已載入「${newDataset.fileName}」，共 ${newDataset.rowCount} 隻基金`);
-    } catch (e) {
-      toast.error(`儲存失敗：${e instanceof Error ? e.message : "未知錯誤"}`);
-    }
-  };
-
-  const handleClear = async () => {
-    await clearActiveDataset();
-    const sampleDs = await loadSample();
-    if (sampleDs) {
-      setDataset(sampleDs);
-      const defaults = generateDefaultPeriods(sampleDs.years);
-      setSelectedPeriods(defaults.slice(0, 4));
-    } else {
-      setDataset(null);
-      setSelectedPeriods([]);
-    }
-    setSelectedTrustees([]);
-    setSelectedFundTypes([]);
-    setSelectedRiskLevels([]);
-    setSearchText("");
-    toast.info("已恢復 Sample 資料");
-  };
+  }, []);
 
   useEffect(() => {
     if (!isLoading) {
       saveUIPreferences({
-        selectedPeriods: selectedPeriods.map((p) => ({ startYear: p.startYear, endYear: p.endYear })),
+        selectedPeriods: selectedPeriods.map((p) => ({
+          startYear: p.startYear,
+          endYear: p.endYear,
+          ...(p.quarterKey ? { quarterKey: p.quarterKey, isCumulative: p.isCumulative } : {}),
+        })),
         selectedTrustees,
         selectedFundTypes,
         selectedRiskLevels,
@@ -191,10 +168,66 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-100">
       <Toaster richColors position="top-right" />
-      <header className="bg-blue-900 text-white shadow-lg"><div className="max-w-7xl mx-auto px-4 sm:px-6 py-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-xl sm:text-2xl font-bold">MPF 基金回報分析器</h1><p className="text-blue-200 text-sm mt-0.5">資料由 Excel 上傳，年份會自動辨識</p></div><nav className="flex flex-wrap items-center gap-2"><a href="/about" className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-blue-200 hover:text-white transition-colors"><Info className="w-4 h-4" />關於</a><a href="/stats" className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-blue-200 hover:text-white transition-colors"><BarChart3 className="w-4 h-4" />統計頁</a><a href={SAMPLE_FILE_URL} download className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-800 hover:bg-blue-700 text-white text-sm rounded-lg transition-colors"><Download className="w-4 h-4" />下載 Sample Excel</a>{dataset && !dataset.isSample && <button onClick={handleClear} className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-800 hover:bg-blue-700 text-white text-sm rounded-lg transition-colors"><RefreshCw className="w-4 h-4" />恢復 Sample</button>}<button onClick={() => setShowUpload(true)} className="flex items-center gap-1.5 px-4 py-2 bg-white text-blue-900 font-semibold text-sm rounded-lg hover:bg-blue-50 transition-colors shadow"><Upload className="w-4 h-4" />上傳 Excel</button></nav></div>{dataset && <div className="mt-3 flex flex-wrap items-center gap-3"><span className={`text-xs px-2.5 py-1 rounded-full font-medium ${dataset.isSample ? "bg-amber-400/20 text-amber-200" : "bg-emerald-400/20 text-emerald-200"}`}>{dataset.isSample ? "📋 Sample data" : "📤 User uploaded data"}</span><span className="text-blue-200 text-xs">{dataset.fileName}</span><span className="text-blue-300 text-xs">{new Date(dataset.uploadedAt).toLocaleString("zh-HK")}</span><span className="text-blue-200 text-xs">{dataset.rowCount} 筆資料・{dataset.years.length} 個年份（{getDatasetYearRange(dataset)}）</span></div>}</div></header>
-      {dataset?.isSample && <div className="bg-amber-50 border-b border-amber-200"><div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-3"><AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" /><p className="text-amber-700 text-sm">目前顯示 <strong>Sample 資料</strong>。請先下載 Sample 查看欄位格式，再上傳你自己的 Excel。</p><a href={SAMPLE_FILE_URL} download className="ml-auto text-sm text-amber-700 underline hover:text-amber-900">下載 Sample Excel →</a></div></div>}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">{!dataset ? <div className="text-center py-20"><Database className="w-12 h-12 text-slate-400 mx-auto mb-4" /><h2 className="text-xl font-semibold text-slate-700 mb-2">尚未載入資料</h2><p className="text-slate-500 mb-6">請先上傳 Excel 檔案，或下載 Sample 查看格式</p><div className="flex flex-wrap justify-center gap-3"><button onClick={() => setShowUpload(true)} className="flex items-center gap-2 px-6 py-3 bg-blue-900 text-white rounded-xl font-semibold hover:bg-blue-800 transition-colors"><Upload className="w-5 h-5" />上傳 Excel</button><a href={SAMPLE_FILE_URL} download className="flex items-center gap-2 px-6 py-3 border border-slate-300 text-slate-700 rounded-xl hover:bg-slate-50 transition-colors"><Download className="w-5 h-5" />下載 Sample Excel</a></div></div> : <><div className="grid grid-cols-2 sm:grid-cols-4 gap-3"><KPICard label="基金總數" value={dataset.rowCount.toString()} sub="隻基金" /><KPICard label="年份數量" value={dataset.years.length.toString()} sub={getDatasetYearRange(dataset)} /><KPICard label="最新年份" value={Math.max(...dataset.years).toString()} sub="年" /><KPICard label="受託人數量" value={allTrustees.length.toString()} sub="間機構" /></div><PeriodControls availableYears={dataset.years} selectedPeriods={selectedPeriods} returnMode={returnMode} onPeriodsChange={setSelectedPeriods} onReturnModeChange={setReturnMode} />{selectedPeriods.length === 0 && <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center gap-3 text-amber-700"><AlertTriangle className="w-4 h-4 shrink-0" /><p className="text-sm">請選擇至少一個年份期間以查看回報</p></div>}{selectedPeriods.length > 0 && <><FilterPanel trustees={allTrustees} fundTypes={allFundTypes} riskLevels={allRiskLevels} selectedTrustees={selectedTrustees} selectedFundTypes={selectedFundTypes} selectedRiskLevels={selectedRiskLevels} searchText={searchText} onTrusteesChange={setSelectedTrustees} onFundTypesChange={setSelectedFundTypes} onRiskLevelsChange={setSelectedRiskLevels} onSearchChange={setSearchText} onClearAll={handleClearFilters} resultCount={filteredRecords.length} totalCount={dataset.rowCount} /><div className="flex items-center gap-2"><button onClick={() => setShowStats((v) => !v)} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${showStats ? "bg-blue-900 text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`}><BarChart3 className="w-4 h-4" />MPF 公司 Top N 統計{showStats ? <X className="w-3.5 h-3.5" /> : null}</button></div>{showStats && primaryPeriod && <TrusteeStatsPanel funds={sortedFunds} period={primaryPeriod} returnMode={returnMode} isFiltered={isFiltered} />}<FundTable funds={sortedFunds} periods={selectedPeriods} returnMode={returnMode} /></>}</>}</main>
-      {showUpload && <UploadPanel onConfirm={handleConfirmUpload} onClose={() => setShowUpload(false)} />}
+      <header className="bg-blue-900 text-white shadow-lg"><div className="max-w-7xl mx-auto px-4 sm:px-6 py-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-xl sm:text-2xl font-bold">MPF 基金回報分析器</h1><p className="text-blue-200 text-sm mt-0.5">內置資料集以分頁切換・年份會自動辨識</p></div><nav className="flex flex-wrap items-center gap-2"><a href="/about" className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-blue-200 hover:text-white transition-colors"><Info className="w-4 h-4" />關於</a></nav></div>{dataset && <div className="mt-3 flex flex-wrap items-center gap-3"><span className="text-xs px-2.5 py-1 rounded-full font-medium bg-emerald-400/20 text-emerald-200">📋 內置資料</span><span className="text-blue-200 text-xs">{dataset.fileName}</span><span className="text-blue-300 text-xs">{new Date(dataset.uploadedAt).toLocaleString("zh-HK")}</span><span className="text-blue-200 text-xs">{dataset.rowCount} 筆資料・{dataset.years.length} 個年份（{getDatasetYearRange(dataset)}）</span></div>}</div></header>
+      <div className="bg-white border-b border-slate-200"><div className="max-w-7xl mx-auto px-4 sm:px-6"><div className="flex gap-1 overflow-x-auto">
+        {BUILTIN_DATASETS.map((def: BuiltinDatasetDef) => (
+          <button
+            key={def.id}
+            onClick={() => selectBuiltinTab(def.id)}
+            disabled={isLoading}
+            className={`shrink-0 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${activeTabId === def.id ? "border-blue-900 text-blue-900" : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"} disabled:opacity-50`}
+            title={def.note}
+          >{def.label}</button>
+        ))}
+      </div></div></div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+        {!dataset ? (
+          <div className="text-center py-20"><Database className="w-12 h-12 text-slate-400 mx-auto mb-4" /><h2 className="text-xl font-semibold text-slate-700 mb-2">尚未載入資料</h2><p className="text-slate-500 mb-6">請從上方分頁選擇內置資料集</p></div>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <KPICard label="基金總數" value={dataset.rowCount.toString()} sub="隻基金" />
+              <KPICard label="年份數量" value={dataset.years.length.toString()} sub={getDatasetYearRange(dataset)} />
+              <KPICard label="最新年份" value={yearLabel(Math.max(...dataset.years))} sub="年" />
+              <KPICard label="受託人數量" value={allTrustees.length.toString()} sub="間機構" />
+            </div>
+
+            {(dataset.quarterlyKeys?.length ?? 0) > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm text-slate-600 font-medium">回報視角：</span>
+                <button
+                  onClick={() => { setViewMode("quarterly"); setSelectedPeriods(generateQuarterlyPeriods(dataset.quarterlyKeys!)); setReturnMode("cumulative"); }}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${viewMode === "quarterly" ? "bg-blue-900 text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
+                >每季回報</button>
+                <button
+                  onClick={() => { setViewMode("annual"); setSelectedPeriods(generateDefaultPeriods(dataset.years).slice(0, 4)); }}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${viewMode === "annual" ? "bg-blue-900 text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
+                >年度／累積回報</button>
+              </div>
+            )}
+
+            {viewMode === "quarterly" && (
+              <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-blue-800 text-sm">
+                <strong>2026 每季回報</strong>：Q1–Q4 為<strong>當季回報</strong>（季尾單位價格 ÷ 上季尾單位價格 − 1）；Q1 以 2025 年 12 月作基準。Q4 只有 10–11 月（數據截至 11 月）。最後一欄<strong>累積回報</strong>為 2026 年 1 月至 11 月累計（11 月 ÷ 2025 年 12 月 − 1）。
+              </div>
+            )}
+
+            {viewMode === "annual" && (
+              <PeriodControls availableYears={dataset.years} selectedPeriods={selectedPeriods} returnMode={returnMode} onPeriodsChange={setSelectedPeriods} onReturnModeChange={setReturnMode} />
+            )}
+            {viewMode === "annual" && selectedPeriods.length === 0 && (
+              <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center gap-3 text-amber-700"><AlertTriangle className="w-4 h-4 shrink-0" /><p className="text-sm">請選擇至少一個年份期間以查看回報</p></div>
+            )}
+
+            {selectedPeriods.length > 0 && (
+              <>
+                <FilterPanel trustees={allTrustees} fundTypes={allFundTypes} riskLevels={allRiskLevels} selectedTrustees={selectedTrustees} selectedFundTypes={selectedFundTypes} selectedRiskLevels={selectedRiskLevels} searchText={searchText} onTrusteesChange={setSelectedTrustees} onFundTypesChange={setSelectedFundTypes} onRiskLevelsChange={setSelectedRiskLevels} onSearchChange={setSearchText} onClearAll={handleClearFilters} resultCount={filteredRecords.length} totalCount={dataset.rowCount} />
+                <FundTable funds={sortedFunds} periods={selectedPeriods} returnMode={returnMode} />
+              </>
+            )}
+          </>
+        )}
+      </main>
     </div>
   );
 }
