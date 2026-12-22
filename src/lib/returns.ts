@@ -46,6 +46,14 @@ export function calculateAnnualizedReturn(
   return (Math.pow(base, 1 / years) - 1) * 100;
 }
 
+// ─── Partial-year labels ──────────────────────────────────────────────────────
+/** 未完成嘅年份要加註實際數據期間。original dataset 只有 2021–2025，不受影響。 */
+const PARTIAL_YEAR_SUFFIX: Record<number, string> = { 2026: "(1-11月)" };
+
+export function yearLabel(year: number): string {
+  return `${year}${PARTIAL_YEAR_SUFFIX[year] ?? ""}`;
+}
+
 // ─── Generate default periods ─────────────────────────────────────────────────
 export function generateDefaultPeriods(years: number[]): ReturnPeriod[] {
   if (years.length === 0) return [];
@@ -69,8 +77,8 @@ export function generateDefaultPeriods(years: number[]): ReturnPeriod[] {
       endYear: end,
       label:
         start === end
-          ? `${start} 年`
-          : `${start}–${end}（${yearCount} 年）`,
+          ? `${yearLabel(start)} 年`
+          : `${yearLabel(start)}–${yearLabel(end)}（${yearCount} 年）`,
     });
   };
 
@@ -91,29 +99,42 @@ export function generateDefaultPeriods(years: number[]): ReturnPeriod[] {
   return periods;
 }
 
-// ─── Generate monthly YTD periods ────────────────────────────────────────────
-/** 由 dataset 的 monthlyYtdKeys 生成月度期間，每个 key 一個 ReturnPeriod。 */
-export function generateMonthlyPeriods(monthlyKeys: string[]): ReturnPeriod[] {
-  return [...monthlyKeys].sort((a, b) => a.localeCompare(b)).map((key) => {
-    const [y, m] = key.split("-").map(Number);
+// ─── Generate quarterly periods ──────────────────────────────────────────────
+/** 由 dataset 的 quarterlyKeys 生成季度期間，每個 key 一個 ReturnPeriod。 */
+export function generateQuarterlyPeriods(quarterKeys: string[]): ReturnPeriod[] {
+  return quarterKeys.map((key) => {
+    const [y, q] = key.split("-");
+    const year = Number(y);
+    if (q === "CUM") {
+      return {
+        startYear: year,
+        endYear: year,
+        quarterKey: key,
+        isCumulative: true,
+        label: "累積回報 (截至11月)",
+      };
+    }
+    const qNum = q.replace("Q", "");
+    // Q4 只有 10-11 月，標註「截到11月」
+    const suffix = qNum === "4" ? " (截到11月)" : "";
     return {
-      startYear: y,
-      endYear: y,
-      monthKey: key,
-      label: `${y}年${m}月`,
+      startYear: year,
+      endYear: year,
+      quarterKey: key,
+      label: `2026 Q${qNum}${suffix}`,
     };
   });
 }
 
 // ─── Build period label ───────────────────────────────────────────────────────
 export function buildPeriodLabel(startYear: number, endYear: number): string {
-  if (startYear === endYear) return `${startYear} 年`;
+  if (startYear === endYear) return `${yearLabel(startYear)} 年`;
   const yearCount = endYear - startYear + 1;
-  return `${startYear}–${endYear}（${yearCount} 年）`;
+  return `${yearLabel(startYear)}–${yearLabel(endYear)}（${yearCount} 年）`;
 }
 
 export function periodKey(period: ReturnPeriod): string {
-  if (period.monthKey) return `M:${period.monthKey}`;
+  if (period.quarterKey) return `Q:${period.quarterKey}`;
   return `${period.startYear}-${period.endYear}`;
 }
 
@@ -145,9 +166,9 @@ export function enrichFundsWithMultiPeriodReturns(
     const returnsByPeriod: Record<string, number | null> = {};
 
     for (const period of periods) {
-      if (period.monthKey) {
-        // 月度 YTD：直接由 monthlyYtdReturns 取值，不再計年化
-        const val = record.monthlyYtdReturns?.[period.monthKey] ?? null;
+      if (period.quarterKey) {
+        // 季度回報：直接由 quarterlyReturns 取值，不再計年化
+        const val = record.quarterlyReturns?.[period.quarterKey] ?? null;
         returnsByPeriod[periodKey(period)] = val;
         continue;
       }
@@ -166,8 +187,8 @@ export function enrichFundsWithMultiPeriodReturns(
     let primaryCumReturn: number | null = null;
     let primaryAnnualizedReturn: number | null = null;
     if (primaryPeriod) {
-      if (primaryPeriod.monthKey) {
-        primaryCumReturn = record.monthlyYtdReturns?.[primaryPeriod.monthKey] ?? null;
+      if (primaryPeriod.quarterKey) {
+        primaryCumReturn = record.quarterlyReturns?.[primaryPeriod.quarterKey] ?? null;
       } else {
         const years = primaryPeriod.endYear - primaryPeriod.startYear + 1;
         primaryCumReturn = calculateCumulativeReturn(

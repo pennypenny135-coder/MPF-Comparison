@@ -131,7 +131,7 @@ export async function clearActiveDataset(): Promise<void> {
 
 // ─── UI Preferences ───────────────────────────────────────────────────────────
 export interface UIPreferences {
-  selectedPeriods: Array<{ startYear: number; endYear: number; monthKey?: string }>;
+  selectedPeriods: Array<{ startYear: number; endYear: number; quarterKey?: string; isCumulative?: boolean }>;
   selectedTrustees: string[];
   selectedFundTypes: string[];
   selectedRiskLevels: number[];

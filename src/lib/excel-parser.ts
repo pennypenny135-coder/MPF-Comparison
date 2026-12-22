@@ -126,8 +126,8 @@ function detectYearColumns(headers: string[]): YearColumn[] {
     const header = headers[i];
     const normalized = normalizeHeader(header);
 
-    // 月度 YTD 欄（例如 "每月YTD回報 (%) - 2026-03"）不算年度欄
-    if (/ytd/.test(normalized) || /\b(19|20)\d{2}-\d{1,2}\b/.test(header)) continue;
+    // 季度欄（例如 "季度回報 (%) - 2026-Q1" / "累積回報 (%) - 2026-Q1-Q4"）不算年度欄
+    if (/季度回報|累積回報/.test(header) || /-(Q\d|Q\d-Q\d)/.test(header)) continue;
 
     // Check if it's a return-related column
     const isReturnCol = RETURN_KEYWORDS.some((kw) =>
@@ -151,31 +151,53 @@ function detectYearColumns(headers: string[]): YearColumn[] {
   return yearCols.sort((a, b) => a.year - b.year);
 }
 
-// ─── Detect monthly YTD columns ──────────────────────────────────────────────
-interface MonthColumn {
-  key: string; // "YYYY-MM"
+// ─── Detect quarterly columns ────────────────────────────────────────────────
+interface QuarterColumn {
+  key: string; // "2026-Q1" / "2026-Q2" ... / "2026-CUM"
   colIndex: number;
+  isCumulative: boolean;
 }
 
-function detectMonthlyYtdColumns(headers: string[]): MonthColumn[] {
-  const monthCols: MonthColumn[] = [];
+function detectQuarterlyColumns(headers: string[]): QuarterColumn[] {
+  const qCols: QuarterColumn[] = [];
   const seen = new Set<string>();
 
   for (let i = 0; i < headers.length; i++) {
     const header = headers[i];
-    const normalized = normalizeHeader(header);
-    // 必要條件：含 YTD + 年月格式 (2026-03 或 2026年3月)
-    if (!normalized.includes("ytd")) continue;
-    const m = header.match(/\b((?:19|20)\d{2})\s*[-/年]\s*(\d{1,2})/);
-    if (!m) continue;
-    const key = `${m[1]}-${m[2].padStart(2, "0")}`;
+    // 季度標題必要條件：含「季度回報」或「累積回報」
+    const isQuarter = /季度回報/.test(header);
+    const isCumulative = /累積回報/.test(header);
+    if (!isQuarter && !isCumulative) continue;
+
+    // 累積回報欄：「累積回報 (%) - 2026-Q1-Q4」→ key = 2026-CUM
+    if (isCumulative) {
+      const ym = header.match(/\b((?:19|20)\d{2})/);
+      if (!ym) continue;
+      const key = `${ym[1]}-CUM`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        qCols.push({ key, colIndex: i, isCumulative: true });
+      }
+      continue;
+    }
+
+    // 單季回報欄：「季度回報 (%) - 2026-Q1」→ key = 2026-Q1
+    const qm = header.match(/\b((?:19|20)\d{2})\s*-\s*Q(\d)/i);
+    if (!qm) continue;
+    const key = `${qm[1]}-Q${qm[2]}`;
     if (!seen.has(key)) {
       seen.add(key);
-      monthCols.push({ key, colIndex: i });
+      qCols.push({ key, colIndex: i, isCumulative: false });
     }
   }
 
-  return monthCols.sort((a, b) => a.key.localeCompare(b.key));
+  // 排序：Q1→Q2→Q3→Q4→CUM
+  const order = (k: string) => {
+    if (k.endsWith("-CUM")) return 99;
+    const m = k.match(/Q(\d)/);
+    return m ? Number(m[1]) : 0;
+  };
+  return qCols.sort((a, b) => order(a.key) - order(b.key));
 }
 
 // ─── Parse date ───────────────────────────────────────────────────────────────
@@ -292,8 +314,8 @@ export async function parseExcelFile(
 
   // Detect year columns
   const yearColumns = detectYearColumns(headers);
-  const monthColumns = detectMonthlyYtdColumns(headers);
-  if (yearColumns.length === 0 && monthColumns.length === 0) {
+  const quarterColumns = detectQuarterlyColumns(headers);
+  if (yearColumns.length === 0 && quarterColumns.length === 0) {
     return {
       dataset: null,
       error:
@@ -381,13 +403,13 @@ export async function parseExcelFile(
       );
     }
 
-    // Parse monthly YTD returns
-    const monthlyYtdReturns: Record<string, number | null> = {};
-    for (const mc of monthColumns) {
-      monthlyYtdReturns[mc.key] = parseNullableNumber(
-        row[mc.colIndex],
+    // Parse quarterly returns
+    const quarterlyReturns: Record<string, number | null> = {};
+    for (const qc of quarterColumns) {
+      quarterlyReturns[qc.key] = parseNullableNumber(
+        row[qc.colIndex],
         warnings,
-        `第 ${headerRowIndex + rowIdx + 2} 行, ${mc.key} 每月YTD回報`
+        `第 ${headerRowIndex + rowIdx + 2} 行, ${qc.key} ${qc.isCumulative ? "累積回報" : "季度回報"}`
       );
     }
 
@@ -423,7 +445,7 @@ export async function parseExcelFile(
             )
           : null,
       annualReturns,
-      monthlyYtdReturns: monthColumns.length > 0 ? monthlyYtdReturns : undefined,
+      quarterlyReturns: quarterColumns.length > 0 ? quarterlyReturns : undefined,
       sourceRowNumber: headerRowIndex + rowIdx + 2,
     };
 
@@ -440,7 +462,7 @@ export async function parseExcelFile(
   }
 
   const years = yearColumns.map((yc) => yc.year).sort((a, b) => a - b);
-  const monthlyYtdKeys = monthColumns.map((mc) => mc.key).sort((a, b) => a.localeCompare(b));
+  const quarterlyKeys = quarterColumns.map((qc) => qc.key);
 
   const dataset: Dataset = {
     fileName,
@@ -451,7 +473,7 @@ export async function parseExcelFile(
     records,
     warnings: warnings.slice(0, 50), // limit warnings
     isSample: false,
-    monthlyYtdKeys: monthlyYtdKeys.length > 0 ? monthlyYtdKeys : undefined,
+    quarterlyKeys: quarterlyKeys.length > 0 ? quarterlyKeys : undefined,
   };
 
   return {

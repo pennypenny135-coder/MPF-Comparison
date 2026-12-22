@@ -10,12 +10,13 @@ import { Toaster } from "sonner";
 import type { Dataset, ReturnPeriod, ReturnMode, FundWithReturn, ViewMode } from "@/types/mpf";
 import {
   generateDefaultPeriods,
-  generateMonthlyPeriods,
+  generateQuarterlyPeriods,
   enrichFundsWithMultiPeriodReturns,
   getUniqueTrustees,
   getUniqueFundTypes,
   getUniqueRiskLevels,
   getDatasetYearRange,
+  yearLabel,
 } from "@/lib/returns";
 import {
   saveUIPreferences,
@@ -52,12 +53,12 @@ export default function HomePage() {
       const ds = await loadBuiltinDataset(id);
       if (ds) {
         const def = BUILTIN_DATASETS.find((d) => d.id === id);
-        const isMonthly = def?.defaultView === "monthly" && (ds.monthlyYtdKeys?.length ?? 0) > 0;
+        const isQuarterly = def?.defaultView === "quarterly" && (ds.quarterlyKeys?.length ?? 0) > 0;
         setActiveTabId(id);
         setDataset(ds);
-        setViewMode(isMonthly ? "monthly" : "annual");
-        if (isMonthly) {
-          setSelectedPeriods(generateMonthlyPeriods(ds.monthlyYtdKeys!));
+        setViewMode(isQuarterly ? "quarterly" : "annual");
+        if (isQuarterly) {
+          setSelectedPeriods(generateQuarterlyPeriods(ds.quarterlyKeys!));
           setReturnMode("cumulative");
         } else {
           const defaults = generateDefaultPeriods(ds.years);
@@ -87,7 +88,7 @@ export default function HomePage() {
             ? prefs.selectedPeriods
                 .map((p) => ({
                   ...p,
-                  label: `${p.startYear === p.endYear ? p.startYear + " 年" : p.startYear + "–" + p.endYear + "（" + (p.endYear - p.startYear + 1) + " 年）"}`,
+                  label: `${p.startYear === p.endYear ? yearLabel(p.startYear) + " 年" : yearLabel(p.startYear) + "–" + yearLabel(p.endYear) + "（" + (p.endYear - p.startYear + 1) + " 年）"}`,
                 }))
                 .filter((p) => ds!.years.includes(p.startYear) && ds!.years.includes(p.endYear))
             : defaults.slice(0, 4);
@@ -108,7 +109,11 @@ export default function HomePage() {
   useEffect(() => {
     if (!isLoading) {
       saveUIPreferences({
-        selectedPeriods: selectedPeriods.map((p) => ({ startYear: p.startYear, endYear: p.endYear, ...(p.monthKey ? { monthKey: p.monthKey } : {}) })),
+        selectedPeriods: selectedPeriods.map((p) => ({
+          startYear: p.startYear,
+          endYear: p.endYear,
+          ...(p.quarterKey ? { quarterKey: p.quarterKey, isCumulative: p.isCumulative } : {}),
+        })),
         selectedTrustees,
         selectedFundTypes,
         selectedRiskLevels,
@@ -175,7 +180,54 @@ export default function HomePage() {
           >{def.label}</button>
         ))}
       </div></div></div>
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">{!dataset ? <div className="text-center py-20"><Database className="w-12 h-12 text-slate-400 mx-auto mb-4" /><h2 className="text-xl font-semibold text-slate-700 mb-2">尚未載入資料</h2><p className="text-slate-500 mb-6">請從上方分頁選擇內置資料集</p></div> : <><div className="grid grid-cols-2 sm:grid-cols-4 gap-3"><KPICard label="基金總數" value={dataset.rowCount.toString()} sub="隻基金" /><KPICard label="年份數量" value={dataset.years.length.toString()} sub={getDatasetYearRange(dataset)} /><KPICard label="最新年份" value={Math.max(...dataset.years).toString()} sub="年" /><KPICard label="受託人數量" value={allTrustees.length.toString()} sub="間機構" /></div>{(dataset.monthlyYtdKeys?.length ?? 0) > 0 && <div className="flex flex-wrap items-center gap-2"><span className="text-sm text-slate-600 font-medium">回報視角：</span><button onClick={() => { setViewMode("monthly"); setSelectedPeriods(generateMonthlyPeriods(dataset.monthlyYtdKeys!)); setReturnMode("cumulative"); }} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${viewMode === "monthly" ? "bg-blue-900 text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`}>每月 YTD 回報</button><button onClick={() => { setViewMode("annual"); setSelectedPeriods(generateDefaultPeriods(dataset.years).slice(0, 4)); }} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${viewMode === "annual" ? "bg-blue-900 text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`}>年度／累積回報</button></div>}{viewMode === "monthly" && <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-blue-800 text-sm"><strong>每月年初至今（YTD）回報</strong>：每個月嘅數字 = 該月單位價格 ÷ 1 月單位價格 − 1，反映由年初至該月嘅累計升跌。1 月為基準（0%）。</div>}{viewMode === "annual" && <PeriodControls availableYears={dataset.years} selectedPeriods={selectedPeriods} returnMode={returnMode} onPeriodsChange={setSelectedPeriods} onReturnModeChange={setReturnMode} />}{viewMode === "annual" && selectedPeriods.length === 0 && <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center gap-3 text-amber-700"><AlertTriangle className="w-4 h-4 shrink-0" /><p className="text-sm">請選擇至少一個年份期間以查看回報</p></div>}{selectedPeriods.length > 0 && <><FilterPanel trustees={allTrustees} fundTypes={allFundTypes} riskLevels={allRiskLevels} selectedTrustees={selectedTrustees} selectedFundTypes={selectedFundTypes} selectedRiskLevels={selectedRiskLevels} searchText={searchText} onTrusteesChange={setSelectedTrustees} onFundTypesChange={setSelectedFundTypes} onRiskLevelsChange={setSelectedRiskLevels} onSearchChange={setSearchText} onClearAll={handleClearFilters} resultCount={filteredRecords.length} totalCount={dataset.rowCount} /><FundTable funds={sortedFunds} periods={selectedPeriods} returnMode={returnMode} /></>}</>}</main>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+        {!dataset ? (
+          <div className="text-center py-20"><Database className="w-12 h-12 text-slate-400 mx-auto mb-4" /><h2 className="text-xl font-semibold text-slate-700 mb-2">尚未載入資料</h2><p className="text-slate-500 mb-6">請從上方分頁選擇內置資料集</p></div>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <KPICard label="基金總數" value={dataset.rowCount.toString()} sub="隻基金" />
+              <KPICard label="年份數量" value={dataset.years.length.toString()} sub={getDatasetYearRange(dataset)} />
+              <KPICard label="最新年份" value={yearLabel(Math.max(...dataset.years))} sub="年" />
+              <KPICard label="受託人數量" value={allTrustees.length.toString()} sub="間機構" />
+            </div>
+
+            {(dataset.quarterlyKeys?.length ?? 0) > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm text-slate-600 font-medium">回報視角：</span>
+                <button
+                  onClick={() => { setViewMode("quarterly"); setSelectedPeriods(generateQuarterlyPeriods(dataset.quarterlyKeys!)); setReturnMode("cumulative"); }}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${viewMode === "quarterly" ? "bg-blue-900 text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
+                >每季回報</button>
+                <button
+                  onClick={() => { setViewMode("annual"); setSelectedPeriods(generateDefaultPeriods(dataset.years).slice(0, 4)); }}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${viewMode === "annual" ? "bg-blue-900 text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
+                >年度／累積回報</button>
+              </div>
+            )}
+
+            {viewMode === "quarterly" && (
+              <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-blue-800 text-sm">
+                <strong>2026 每季回報</strong>：Q1–Q4 為<strong>當季回報</strong>（季尾單位價格 ÷ 上季尾單位價格 − 1）；Q1 以 2025 年 12 月作基準。Q4 只有 10–11 月（數據截至 11 月）。最後一欄<strong>累積回報</strong>為 2026 年 1 月至 11 月累計（11 月 ÷ 2025 年 12 月 − 1）。
+              </div>
+            )}
+
+            {viewMode === "annual" && (
+              <PeriodControls availableYears={dataset.years} selectedPeriods={selectedPeriods} returnMode={returnMode} onPeriodsChange={setSelectedPeriods} onReturnModeChange={setReturnMode} />
+            )}
+            {viewMode === "annual" && selectedPeriods.length === 0 && (
+              <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center gap-3 text-amber-700"><AlertTriangle className="w-4 h-4 shrink-0" /><p className="text-sm">請選擇至少一個年份期間以查看回報</p></div>
+            )}
+
+            {selectedPeriods.length > 0 && (
+              <>
+                <FilterPanel trustees={allTrustees} fundTypes={allFundTypes} riskLevels={allRiskLevels} selectedTrustees={selectedTrustees} selectedFundTypes={selectedFundTypes} selectedRiskLevels={selectedRiskLevels} searchText={searchText} onTrusteesChange={setSelectedTrustees} onFundTypesChange={setSelectedFundTypes} onRiskLevelsChange={setSelectedRiskLevels} onSearchChange={setSearchText} onClearAll={handleClearFilters} resultCount={filteredRecords.length} totalCount={dataset.rowCount} />
+                <FundTable funds={sortedFunds} periods={selectedPeriods} returnMode={returnMode} />
+              </>
+            )}
+          </>
+        )}
+      </main>
     </div>
   );
 }
