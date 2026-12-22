@@ -219,24 +219,35 @@ export function FundTable({ funds, periods, returnMode }: FundTableProps) {
               <Th label="風險" sk="riskLevel" right />
               <Th label="規模(M)" sk="fundSizeMillion" right />
               <Th label="FER(%)" sk="fer" right />
-              {activePeriods.map((period) => (
-                <th
-                  key={periodKey(period)}
-                  className="px-3 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wide cursor-pointer hover:bg-slate-100 transition-colors text-right"
-                  onClick={() => handleSort(periodKey(period))}
-                >
-                  <span className="inline-flex items-center flex-row-reverse gap-0.5">
-                    <SortIcon column={periodKey(period)} current={sortKey} dir={sortDir} />
-                    <span className="text-right">
-                      {returnMode === "annualized" ? "年化" : "累積"}回報
-                      <br />
-                      <span className="text-slate-400 font-normal normal-case">
-                        {period.label}
+              {activePeriods.map((period) => {
+                // 2026 季度視角：Q1–Q4 為「當季回報」，最後一欄為「累積回報」；
+                // 年度視角（2021–2025）維持原本的年化／累積回報邏輯不變。
+                const headerLabel = period.quarterKey
+                  ? period.isCumulative
+                    ? "累積回報"
+                    : "當季回報"
+                  : returnMode === "annualized"
+                  ? "年化回報"
+                  : "累積回報";
+                return (
+                  <th
+                    key={periodKey(period)}
+                    className="px-3 py-2.5 text-xs font-semibold text-slate-600 uppercase tracking-wide cursor-pointer hover:bg-slate-100 transition-colors text-right"
+                    onClick={() => handleSort(periodKey(period))}
+                  >
+                    <span className="inline-flex items-center flex-row-reverse gap-0.5">
+                      <SortIcon column={periodKey(period)} current={sortKey} dir={sortDir} />
+                      <span className="text-right">
+                        {headerLabel}
+                        <br />
+                        <span className="text-slate-400 font-normal normal-case">
+                          {period.label}
+                        </span>
                       </span>
                     </span>
-                  </span>
-                </th>
-              ))}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
