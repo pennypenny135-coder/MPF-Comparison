@@ -1,0 +1,3074 @@
+{
+"aiampfprimevaluechoice|age65plusfund": {
+"2021": 0.89,
+"2022": -14.78,
+"2023": 7.1,
+"2024": 3.09,
+"2025": 5.82
+},
+"aiampfprimevaluechoice|americanfund": {
+"2021": 26.5,
+"2022": -19.3,
+"2023": 24.29,
+"2024": 22.3,
+"2025": 15.87
+},
+"aiampfprimevaluechoice|asianbondfund": {
+"2021": -5.72,
+"2022": -8.62,
+"2023": 3.96,
+"2024": 1.91,
+"2025": 6.97
+},
+"aiampfprimevaluechoice|asianequityfund": {
+"2021": 6.26,
+"2022": -18.15,
+"2023": 13.62,
+"2024": 7.24,
+"2025": 34.34
+},
+"aiampfprimevaluechoice|balancedportfolio": {
+"2021": 0.19,
+"2022": -16.22,
+"2023": 4.69,
+"2024": 4.72,
+"2025": 15.9
+},
+"aiampfprimevaluechoice|capitalstableportfolio": {
+"2021": -1.17,
+"2022": -15.0,
+"2023": 4.72,
+"2024": 2.3,
+"2025": 11.68
+},
+"aiampfprimevaluechoice|chinahkdynamicassetallocationfund": {
+"2021": -8.03,
+"2022": -13.15,
+"2023": -9.08,
+"2024": 11.49,
+"2025": 18.04
+},
+"aiampfprimevaluechoice|coreaccumulationfund": {
+"2021": 9.63,
+"2022": -16.22,
+"2023": 14.13,
+"2024": 9.55,
+"2025": 13.79
+},
+"aiampfprimevaluechoice|eurasiafund": {
+"2021": 6.96,
+"2022": -16.32,
+"2023": 12.97,
+"2024": 3.31,
+"2025": 30.48
+},
+"aiampfprimevaluechoice|europeanequityfund": {
+"2021": 20.05,
+"2022": -14.27,
+"2023": 19.12,
+"2024": 1.22,
+"2025": 33.68
+},
+"aiampfprimevaluechoice|globalbondfund": {
+"2021": -5.61,
+"2022": -19.55,
+"2023": 5.09,
+"2024": -1.64,
+"2025": 6.33
+},
+"aiampfprimevaluechoice|greaterchinaequityfund": {
+"2021": -7.15,
+"2022": -22.98,
+"2023": -5.76,
+"2024": 15.61,
+"2025": 34.38
+},
+"aiampfprimevaluechoice|greenfund": {
+"2021": 21.87,
+"2022": -18.79,
+"2023": 22.9,
+"2024": 17.29,
+"2025": 18.43
+},
+"aiampfprimevaluechoice|growthportfolio": {
+"2021": 3.71,
+"2022": -16.8,
+"2023": 6.98,
+"2024": 10.2,
+"2025": 25.23
+},
+"aiampfprimevaluechoice|hongkongandchinafund": {
+"2021": -13.64,
+"2022": -13.38,
+"2023": -11.15,
+"2024": 21.81,
+"2025": 30.16
+},
+"aiampfprimevaluechoice|manager'schoicefund": {
+"2021": 2.76,
+"2022": -16.37,
+"2023": 4.6,
+"2024": 5.16,
+"2025": 16.16
+},
+"aiampfprimevaluechoice|mpfconservativefund": {
+"2021": 0.11,
+"2022": 0.66,
+"2023": 3.08,
+"2024": 3.23,
+"2025": 2.15
+},
+"aiampfprimevaluechoice|northamericanequityfund": {
+"2021": 27.16,
+"2022": -17.73,
+"2023": 22.94,
+"2024": 21.46,
+"2025": 12.92
+},
+"aiampfprimevaluechoice|retirementincomefund": {},
+"aiampfprimevaluechoice|worldfund": {
+"2021": 19.17,
+"2022": -18.22,
+"2023": 20.17,
+"2024": 15.48,
+"2025": 20.55
+},
+"amtdmpfscheme|amtdallianzchoicebalancedfund": {
+"2021": 2.15,
+"2022": -15.76,
+"2023": 5.02,
+"2024": 8.02,
+"2025": 20.87
+},
+"amtdmpfscheme|amtdallianzchoicecapitalstablefund": {
+"2021": -1.24,
+"2022": -14.43,
+"2023": 4.43,
+"2024": 2.19,
+"2025": 11.53
+},
+"amtdmpfscheme|amtdallianzchoicedynamicallocationfund": {
+"2021": 5.85,
+"2022": -7.2,
+"2023": 3.53,
+"2024": 3.16,
+"2025": 8.77
+},
+"amtdmpfscheme|amtdallianzchoicegrowthfund": {
+"2021": 4.13,
+"2022": -16.84,
+"2023": 5.52,
+"2024": 11.01,
+"2025": 25.59
+},
+"amtdmpfscheme|amtdallianzchoicestablegrowthfund": {
+"2021": 0.26,
+"2022": -15.48,
+"2023": 4.78,
+"2024": 5.13,
+"2025": 16.33
+},
+"amtdmpfscheme|amtdinvescoage65plusfund": {
+"2021": 0.58,
+"2022": -14.86,
+"2023": 7.93,
+"2024": 3.63,
+"2025": 6.71
+},
+"amtdmpfscheme|amtdinvescoasiafund": {
+"2021": -7.99,
+"2022": -22.81,
+"2023": 1.56,
+"2024": 6.27,
+"2025": 25.46
+},
+"amtdmpfscheme|amtdinvescocoreaccumulationfund": {
+"2021": 9.87,
+"2022": -16.47,
+"2023": 15.7,
+"2024": 10.81,
+"2025": 15.4
+},
+"amtdmpfscheme|amtdinvescoeuropefund": {
+"2021": 17.32,
+"2022": -12.62,
+"2023": 19.31,
+"2024": -2.88,
+"2025": 30.73
+},
+"amtdmpfscheme|amtdinvescoglobalbondfund": {
+"2021": -4.22,
+"2022": -13.23,
+"2023": 5.72,
+"2024": -1.3,
+"2025": 6.33
+},
+"amtdmpfscheme|amtdinvescohongkongandchinafund": {
+"2021": -18.49,
+"2022": -19.57,
+"2023": -19.75,
+"2024": 12.51,
+"2025": 30.47
+},
+"amtdmpfscheme|amtdinvescompfconservativefund": {
+"2021": 0.0,
+"2022": 0.3,
+"2023": 2.63,
+"2024": 3.13,
+"2025": 1.91
+},
+"amtdmpfscheme|amtdinvescotarget2028retirementfund": {
+"2021": -1.93,
+"2022": -15.1,
+"2023": 4.86,
+"2024": 2.47,
+"2025": 13.68
+},
+"amtdmpfscheme|amtdinvescotarget2038retirementfund": {
+"2021": -1.04,
+"2022": -15.77,
+"2023": 4.68,
+"2024": 4.4,
+"2025": 17.29
+},
+"amtdmpfscheme|amtdinvescotarget2048retirementfund": {
+"2021": -0.23,
+"2022": -16.77,
+"2023": 4.18,
+"2024": 6.0,
+"2025": 20.79
+},
+"amtdmpfscheme|amtdinvescotargetretirementnowfund": {
+"2021": -2.88,
+"2022": -14.56,
+"2023": 4.8,
+"2024": 1.32,
+"2025": 12.01
+},
+"bcomjoyfulretirementmpfscheme|bcomage65plusfund": {
+"2021": 0.69,
+"2022": -15.18,
+"2023": 8.47,
+"2024": 3.84,
+"2025": 7.12
+},
+"bcomjoyfulretirementmpfscheme|bcomasiandynamicequity(cf)fund": {
+"2021": -2.82,
+"2022": -19.34,
+"2023": 4.62,
+"2024": 9.44,
+"2025": 19.97
+},
+"bcomjoyfulretirementmpfscheme|bcombalanced(cf)fund": {
+"2021": -0.01,
+"2022": -16.46,
+"2023": 4.54,
+"2024": 5.85,
+"2025": 19.0
+},
+"bcomjoyfulretirementmpfscheme|bcomchinadynamicequity(cf)fund": {
+"2021": -16.63,
+"2022": -27.08,
+"2023": -15.89,
+"2024": 17.53,
+"2025": 30.36
+},
+"bcomjoyfulretirementmpfscheme|bcomcoreaccumulationfund": {
+"2021": 10.02,
+"2022": -16.58,
+"2023": 16.09,
+"2024": 11.1,
+"2025": 15.77
+},
+"bcomjoyfulretirementmpfscheme|bcomdynamicgrowth(cf)fund": {
+"2021": 3.62,
+"2022": -17.09,
+"2023": 5.23,
+"2024": 10.67,
+"2025": 25.45
+},
+"bcomjoyfulretirementmpfscheme|bcomglobalbond(cf)fund": {
+"2021": -4.02,
+"2022": -12.98,
+"2023": 5.92,
+"2024": -1.4,
+"2025": 6.07
+},
+"bcomjoyfulretirementmpfscheme|bcomgreaterchinaequity(cf)fund": {
+"2021": -10.88,
+"2022": -23.18,
+"2023": -7.43,
+"2024": 12.05,
+"2025": 37.11
+},
+"bcomjoyfulretirementmpfscheme|bcomguaranteed(cf)fund": {
+"2021": -2.43,
+"2022": -5.25,
+"2023": 2.76,
+"2024": 5.0,
+"2025": 9.41
+},
+"bcomjoyfulretirementmpfscheme|bcomhongkongdynamicequity(cf)fund": {
+"2021": -15.6,
+"2022": -21.26,
+"2023": -12.89,
+"2024": 14.9,
+"2025": 34.67
+},
+"bcomjoyfulretirementmpfscheme|bcomhsiesgtracking(cf)fund": {
+"2021": -12.63,
+"2022": -13.46,
+"2023": -15.51,
+"2024": 10.48,
+"2025": 32.3
+},
+"bcomjoyfulretirementmpfscheme|bcommpfconservativefund": {
+"2021": 0.0,
+"2022": 0.43,
+"2023": 3.24,
+"2024": 3.31,
+"2025": 2.01
+},
+"bcomjoyfulretirementmpfscheme|bcomnorthamericanequity(cf)fund": {
+"2024": 21.94,
+"2025": 15.51
+},
+"bcomjoyfulretirementmpfscheme|bcomstablegrowth(cf)fund": {
+"2021": -1.63,
+"2022": -16.63,
+"2023": 3.97,
+"2024": 2.66,
+"2025": 14.88
+},
+"bct(mpf)industrychoice|bct(industry)age65plusfund": {
+"2021": 0.64,
+"2022": -15.19,
+"2023": 8.4,
+"2024": 3.81,
+"2025": 7.08
+},
+"bct(mpf)industrychoice|bct(industry)asianequityfund": {
+"2021": 1.54,
+"2022": -22.73,
+"2023": 1.2,
+"2024": 9.74,
+"2025": 26.63
+},
+"bct(mpf)industrychoice|bct(industry)chinaandhongkongequityfund": {
+"2021": -16.08,
+"2022": -19.12,
+"2023": -16.26,
+"2024": 15.99,
+"2025": 30.67
+},
+"bct(mpf)industrychoice|bct(industry)coreaccumulationfund": {
+"2021": 9.95,
+"2022": -16.61,
+"2023": 16.02,
+"2024": 11.03,
+"2025": 15.72
+},
+"bct(mpf)industrychoice|bct(industry)e30mixedassetfund": {
+"2021": -2.9,
+"2022": -14.82,
+"2023": 5.26,
+"2024": 1.57,
+"2025": 10.71
+},
+"bct(mpf)industrychoice|bct(industry)e50mixedassetfund": {
+"2021": -1.89,
+"2022": -15.72,
+"2023": 5.14,
+"2024": 3.85,
+"2025": 14.7
+},
+"bct(mpf)industrychoice|bct(industry)e70mixedassetfund": {
+"2021": -0.95,
+"2022": -16.74,
+"2023": 5.07,
+"2024": 6.22,
+"2025": 18.94
+},
+"bct(mpf)industrychoice|bct(industry)fleximixedassetfund": {
+"2021": 5.34,
+"2022": -7.53,
+"2023": 3.25,
+"2024": 2.79,
+"2025": 8.29
+},
+"bct(mpf)industrychoice|bct(industry)globalbondfund": {
+"2021": -4.31,
+"2022": -13.6,
+"2023": 2.34,
+"2024": -3.54,
+"2025": 5.24
+},
+"bct(mpf)industrychoice|bct(industry)globalequityfund": {
+"2021": 21.61,
+"2022": -23.04,
+"2023": 18.42,
+"2024": 16.88,
+"2025": 18.67
+},
+"bct(mpf)industrychoice|bct(industry)mpfconservativefund": {
+"2021": 0.0,
+"2022": 0.32,
+"2023": 3.04,
+"2024": 3.33,
+"2025": 2.1
+},
+"bct(mpf)industrychoice|bct(industry)rmbbondfund": {
+"2021": 2.23,
+"2022": -5.45,
+"2023": 2.53,
+"2024": 0.96,
+"2025": 5.89
+},
+"bct(mpf)prochoice|bct(pro)age65plusfund": {
+"2021": 0.72,
+"2022": -15.06,
+"2023": 8.44,
+"2024": 3.85,
+"2025": 7.1
+},
+"bct(mpf)prochoice|bct(pro)asianequityfund": {
+"2021": -1.99,
+"2022": -22.59,
+"2023": 1.09,
+"2024": 9.23,
+"2025": 26.71
+},
+"bct(mpf)prochoice|bct(pro)asianincomeretirementfund": {
+"2023": -1.79,
+"2024": 0.81,
+"2025": 5.49
+},
+"bct(mpf)prochoice|bct(pro)chinaandhongkongequityfund": {
+"2021": -16.21,
+"2022": -20.73,
+"2023": -16.04,
+"2024": 13.59,
+"2025": 30.82
+},
+"bct(mpf)prochoice|bct(pro)coreaccumulationfund": {
+"2021": 9.98,
+"2022": -16.51,
+"2023": 16.08,
+"2024": 11.06,
+"2025": 15.75
+},
+"bct(mpf)prochoice|bct(pro)e30mixedassetfund": {
+"2021": -3.35,
+"2022": -17.0,
+"2023": 5.36,
+"2024": 1.5,
+"2025": 10.8
+},
+"bct(mpf)prochoice|bct(pro)e50mixedassetfund": {
+"2021": -1.54,
+"2022": -17.66,
+"2023": 5.62,
+"2024": 4.35,
+"2025": 14.96
+},
+"bct(mpf)prochoice|bct(pro)e70mixedassetfund": {
+"2021": 0.3,
+"2022": -18.43,
+"2023": 5.88,
+"2024": 7.21,
+"2025": 19.3
+},
+"bct(mpf)prochoice|bct(pro)e90mixedassetfund": {
+"2021": 2.32,
+"2022": -19.08,
+"2023": 6.18,
+"2024": 9.98,
+"2025": 23.58
+},
+"bct(mpf)prochoice|bct(pro)europeanequityfund": {
+"2021": 15.22,
+"2022": -14.01,
+"2023": 18.54,
+"2024": -2.05,
+"2025": 24.47
+},
+"bct(mpf)prochoice|bct(pro)fleximixedassetfund": {
+"2021": 5.61,
+"2022": -7.25,
+"2023": 3.52,
+"2024": 3.07,
+"2025": 8.53
+},
+"bct(mpf)prochoice|bct(pro)globalbondfund": {
+"2021": -6.07,
+"2022": -15.97,
+"2023": 4.95,
+"2024": -2.63,
+"2025": 5.36
+},
+"bct(mpf)prochoice|bct(pro)globalequityfund": {
+"2021": 17.16,
+"2022": -19.49,
+"2023": 19.0,
+"2024": 15.21,
+"2025": 19.15
+},
+"bct(mpf)prochoice|bct(pro)greaterchinaequityfund": {
+"2021": -6.59,
+"2022": -21.49,
+"2023": -2.55,
+"2024": 15.87,
+"2025": 24.14
+},
+"bct(mpf)prochoice|bct(pro)hangsengindextrackingfund": {
+"2021": -12.58,
+"2022": -13.27,
+"2023": -11.26,
+"2024": 21.83,
+"2025": 30.2
+},
+"bct(mpf)prochoice|bct(pro)hongkongdollarbondfund": {
+"2021": -1.37,
+"2022": -9.07,
+"2023": 5.96,
+"2024": 3.02,
+"2025": 5.48
+},
+"bct(mpf)prochoice|bct(pro)mpfconservativefund": {
+"2021": 0.0,
+"2022": 0.32,
+"2023": 3.18,
+"2024": 3.4,
+"2025": 2.11
+},
+"bct(mpf)prochoice|bct(pro)rmbbondfund": {
+"2021": 2.2,
+"2022": -5.48,
+"2023": 2.74,
+"2024": 1.05,
+"2025": 5.9
+},
+"bct(mpf)prochoice|bct(pro)saveeasy2025fund": {
+"2021": 0.97,
+"2022": -19.94,
+"2023": 4.33,
+"2024": 4.37,
+"2025": 9.85
+},
+"bct(mpf)prochoice|bct(pro)saveeasy2030fund": {
+"2021": 1.11,
+"2022": -20.55,
+"2023": 4.43,
+"2024": 9.53,
+"2025": 19.2
+},
+"bct(mpf)prochoice|bct(pro)saveeasy2035fund": {
+"2021": 1.28,
+"2022": -20.82,
+"2023": 4.32,
+"2024": 10.53,
+"2025": 20.6
+},
+"bct(mpf)prochoice|bct(pro)saveeasy2040fund": {
+"2021": 1.29,
+"2022": -20.85,
+"2023": 4.37,
+"2024": 10.97,
+"2025": 21.81
+},
+"bct(mpf)prochoice|bct(pro)saveeasy2045fund": {
+"2022": -19.86,
+"2023": 4.45,
+"2024": 10.81,
+"2025": 21.58
+},
+"bct(mpf)prochoice|bct(pro)saveeasy2050fund": {
+"2022": -19.73,
+"2023": 4.23,
+"2024": 10.86,
+"2025": 21.86
+},
+"bct(mpf)prochoice|bct(pro)u.s.equityfund": {
+"2022": -22.31,
+"2023": 25.1,
+"2024": 21.76,
+"2025": 16.17
+},
+"bct(mpf)prochoice|bct(pro)worldequityfund": {
+"2021": 18.0,
+"2022": -17.76,
+"2023": 18.26,
+"2024": 14.76,
+"2025": 19.82
+},
+"bctmpfschemeseries800|principalage65plusfundclassn": {
+"2021": 1.67,
+"2022": -14.34,
+"2023": 7.66,
+"2024": 2.98,
+"2025": 7.82
+},
+"bctmpfschemeseries800|principalaggressivestrategyfundclassd": {
+"2021": 3.49,
+"2022": -19.0,
+"2023": 7.47,
+"2024": 10.8,
+"2025": 23.37
+},
+"bctmpfschemeseries800|principalaggressivestrategyfundclassi": {
+"2021": 3.29,
+"2022": -19.16,
+"2023": 7.23,
+"2024": 10.58,
+"2025": 23.22
+},
+"bctmpfschemeseries800|principalasianbondfundclassn": {
+"2021": -0.46,
+"2022": -11.88,
+"2023": 6.12,
+"2024": 2.41,
+"2025": 7.29
+},
+"bctmpfschemeseries800|principalasianequityfundclassd": {
+"2021": -2.44,
+"2022": -19.01,
+"2023": 5.03,
+"2024": 9.78,
+"2025": 19.95
+},
+"bctmpfschemeseries800|principalasianequityfundclassi": {
+"2021": -2.63,
+"2022": -19.17,
+"2023": 4.82,
+"2024": 9.57,
+"2025": 19.82
+},
+"bctmpfschemeseries800|principalchinaequityfundclassd": {
+"2021": -16.29,
+"2022": -26.96,
+"2023": -15.51,
+"2024": 17.85,
+"2025": 30.63
+},
+"bctmpfschemeseries800|principalchinaequityfundclassi": {
+"2021": -16.45,
+"2022": -27.1,
+"2023": -15.69,
+"2024": 17.63,
+"2025": 30.48
+},
+"bctmpfschemeseries800|principalcoreaccumulationfundclassn": {
+"2021": 9.4,
+"2022": -16.47,
+"2023": 14.66,
+"2024": 8.81,
+"2025": 15.06
+},
+"bctmpfschemeseries800|principalglobalgrowthfundclassd": {
+"2021": 1.55,
+"2022": -18.0,
+"2023": 6.87,
+"2024": 7.52,
+"2025": 19.69
+},
+"bctmpfschemeseries800|principalglobalgrowthfundclassi": {
+"2021": 1.35,
+"2022": -18.17,
+"2023": 6.65,
+"2024": 7.3,
+"2025": 19.54
+},
+"bctmpfschemeseries800|principalhangsengindextrackingfundclassn": {
+"2021": -12.57,
+"2022": -13.21,
+"2023": -11.3,
+"2024": 21.57,
+"2025": 30.22
+},
+"bctmpfschemeseries800|principalhkdollarsavingsfundclassd": {
+"2021": -0.45,
+"2022": -1.21,
+"2023": 4.05,
+"2024": 3.8,
+"2025": 4.2
+},
+"bctmpfschemeseries800|principalhkdollarsavingsfundclassi": {
+"2021": -0.49,
+"2022": -1.25,
+"2023": 4.01,
+"2024": 3.75,
+"2025": 4.18
+},
+"bctmpfschemeseries800|principalhongkongbondfundclassn": {
+"2021": -1.18,
+"2022": -9.0,
+"2023": 6.38,
+"2024": 3.1,
+"2025": 6.15
+},
+"bctmpfschemeseries800|principalhongkongequityfundclassd": {
+"2021": -15.23,
+"2022": -21.14,
+"2023": -12.6,
+"2024": 15.2,
+"2025": 35.06
+},
+"bctmpfschemeseries800|principalhongkongequityfundclassi": {
+"2021": -15.31,
+"2022": -21.22,
+"2023": -12.7,
+"2024": 15.08,
+"2025": 34.98
+},
+"bctmpfschemeseries800|principalinternationalbondfundclassd": {
+"2021": -5.56,
+"2022": -16.34,
+"2023": 5.38,
+"2024": -3.71,
+"2025": 7.26
+},
+"bctmpfschemeseries800|principalinternationalbondfundclassi": {
+"2021": -5.56,
+"2022": -16.34,
+"2023": 5.38,
+"2024": -3.71,
+"2025": 7.25
+},
+"bctmpfschemeseries800|principalinternationalequityfundclassd": {
+"2021": 18.19,
+"2022": -21.91,
+"2023": 23.53,
+"2024": 10.67,
+"2025": 21.64
+},
+"bctmpfschemeseries800|principalinternationalequityfundclassi": {
+"2021": 17.97,
+"2022": -22.06,
+"2023": 23.29,
+"2024": 10.46,
+"2025": 21.5
+},
+"bctmpfschemeseries800|principallongtermaccumulationfundclassd": {
+"2021": -0.09,
+"2022": -17.38,
+"2023": 6.44,
+"2024": 4.21,
+"2025": 16.09
+},
+"bctmpfschemeseries800|principallongtermaccumulationfundclassi": {
+"2021": -0.28,
+"2022": -17.55,
+"2023": 6.22,
+"2024": 4.0,
+"2025": 15.95
+},
+"bctmpfschemeseries800|principalmpfconservativefundclassn": {
+"2021": 0.0,
+"2022": 0.16,
+"2023": 3.42,
+"2024": 3.47,
+"2025": 2.3
+},
+"bctmpfschemeseries800|principalstableyieldfundclassd": {
+"2021": -1.78,
+"2022": -15.96,
+"2023": 5.93,
+"2024": 1.34,
+"2025": 12.3
+},
+"bctmpfschemeseries800|principalstableyieldfundclassi": {
+"2021": -1.97,
+"2022": -16.13,
+"2023": 5.71,
+"2024": 1.14,
+"2025": 12.16
+},
+"bctmpfschemeseries800|principalusequityfundclassd": {
+"2021": 26.96,
+"2022": -19.2,
+"2023": 23.72,
+"2024": 22.14,
+"2025": 15.32
+},
+"bctmpfschemeseries800|principalusequityfundclassi": {
+"2021": 26.73,
+"2022": -19.35,
+"2023": 23.48,
+"2024": 21.91,
+"2025": 15.19
+},
+"bctmpfsimpleplan|principalage65plusfund": {
+"2021": 1.51,
+"2022": -14.33,
+"2023": 7.31,
+"2024": 2.96,
+"2025": 7.75
+},
+"bctmpfsimpleplan|principalbalancedfund": {
+"2021": 1.46,
+"2022": -18.6,
+"2023": 6.34,
+"2024": 7.68,
+"2025": 20.81
+},
+"bctmpfsimpleplan|principalcoreaccumulationfund": {
+"2021": 9.11,
+"2022": -16.7,
+"2023": 14.58,
+"2024": 8.82,
+"2025": 15.02
+},
+"bctmpfsimpleplan|principaldynamicasiapacificequityfund": {
+"2021": -3.14,
+"2022": -22.01,
+"2023": 7.95,
+"2024": 14.33,
+"2025": 22.63
+},
+"bctmpfsimpleplan|principaldynamicglobalbondfund": {
+"2021": -5.41,
+"2022": -17.87,
+"2023": 4.07,
+"2024": -3.91,
+"2025": 5.68
+},
+"bctmpfsimpleplan|principaldynamicglobalequityfund": {
+"2021": 15.77,
+"2022": -21.59,
+"2023": 18.89,
+"2024": 15.22,
+"2025": 17.58
+},
+"bctmpfsimpleplan|principaldynamichongkongequityfund": {
+"2021": -16.05,
+"2022": -21.25,
+"2023": -13.97,
+"2024": 15.55,
+"2025": 27.06
+},
+"bctmpfsimpleplan|principalgrowthfund": {
+"2021": 3.13,
+"2022": -19.95,
+"2023": 7.26,
+"2024": 10.4,
+"2025": 25.53
+},
+"bctmpfsimpleplan|principalmpfconservativefund": {
+"2021": 0.0,
+"2022": 0.09,
+"2023": 3.33,
+"2024": 3.58,
+"2025": 2.16
+},
+"bctmpfsimpleplan|principalstablefund": {
+"2021": -1.71,
+"2022": -16.03,
+"2023": 4.79,
+"2024": 2.37,
+"2025": 11.17
+},
+"bctmpfsmartplan|principalage65plusfund": {
+"2021": 1.66,
+"2022": -14.24,
+"2023": 7.73,
+"2024": 3.01,
+"2025": 7.74
+},
+"bctmpfsmartplan|principalbalancedfund": {
+"2021": 1.55,
+"2022": -18.61,
+"2023": 6.34,
+"2024": 7.67,
+"2025": 20.84
+},
+"bctmpfsmartplan|principalcashfund": {
+"2021": -0.52,
+"2022": -0.78,
+"2023": 3.68,
+"2024": 3.89,
+"2025": 3.74
+},
+"bctmpfsmartplan|principalcoreaccumulationfund": {
+"2021": 9.34,
+"2022": -16.47,
+"2023": 14.57,
+"2024": 8.79,
+"2025": 15.1
+},
+"bctmpfsmartplan|principaldynamicasianbondfund": {
+"2021": -2.43,
+"2022": -11.11,
+"2023": 5.17,
+"2024": 0.72,
+"2025": 6.31
+},
+"bctmpfsmartplan|principaldynamicasiapacificequityfund": {
+"2021": -2.94,
+"2022": -21.98,
+"2023": 7.94,
+"2024": 14.26,
+"2025": 22.84
+},
+"bctmpfsmartplan|principaldynamicglobalbondfund": {
+"2021": -5.48,
+"2022": -17.78,
+"2023": 4.25,
+"2024": -3.96,
+"2025": 5.95
+},
+"bctmpfsmartplan|principaldynamicglobalequityfund": {
+"2021": 15.91,
+"2022": -21.51,
+"2023": 18.92,
+"2024": 15.25,
+"2025": 17.56
+},
+"bctmpfsmartplan|principaldynamicgreaterchinaequityfund": {
+"2021": -8.13,
+"2022": -28.64,
+"2023": -10.98,
+"2024": 12.63,
+"2025": 28.72
+},
+"bctmpfsmartplan|principaldynamichongkongequityfund": {
+"2021": -15.64,
+"2022": -21.0,
+"2023": -14.02,
+"2024": 15.46,
+"2025": 27.62
+},
+"bctmpfsmartplan|principalgrowthfund": {
+"2021": 3.28,
+"2022": -19.98,
+"2023": 7.28,
+"2024": 10.39,
+"2025": 25.58
+},
+"bctmpfsmartplan|principalhangsengindextrackingfund": {
+"2021": -12.77,
+"2022": -13.31,
+"2023": -11.36,
+"2024": 21.48,
+"2025": 29.47
+},
+"bctmpfsmartplan|principalmpfconservativefund": {
+"2021": 0.0,
+"2022": 0.09,
+"2023": 3.42,
+"2024": 3.57,
+"2025": 2.27
+},
+"bctmpfsmartplan|principalstablefund": {
+"2021": -1.67,
+"2022": -15.97,
+"2023": 4.75,
+"2024": 2.3,
+"2025": 11.3
+},
+"bctstrategicmpfscheme|invescoage65plusfundunitclassa": {
+"2021": 0.69,
+"2022": -15.18,
+"2023": 8.53,
+"2024": 3.88,
+"2025": 7.14
+},
+"bctstrategicmpfscheme|invescoage65plusfundunitclassh": {
+"2021": 0.69,
+"2022": -15.18,
+"2023": 8.53,
+"2024": 3.88,
+"2025": 7.14
+},
+"bctstrategicmpfscheme|invescoasianequityfundunitclassa": {
+"2021": -8.05,
+"2022": -22.78,
+"2023": 1.68,
+"2024": 6.3,
+"2025": 25.39
+},
+"bctstrategicmpfscheme|invescoasianequityfundunitclassh": {
+"2021": -7.94,
+"2022": -22.69,
+"2023": 1.8,
+"2024": 6.42,
+"2025": 25.53
+},
+"bctstrategicmpfscheme|invescobalancedfundunitclassa": {
+"2021": -0.52,
+"2022": -16.36,
+"2023": 5.54,
+"2024": 5.5,
+"2025": 20.03
+},
+"bctstrategicmpfscheme|invescobalancedfundunitclassh": {
+"2021": -0.39,
+"2022": -16.26,
+"2023": 5.66,
+"2024": 5.62,
+"2025": 20.17
+},
+"bctstrategicmpfscheme|invescocapitalstablefundunitclassa": {
+"2021": -2.49,
+"2022": -14.44,
+"2023": 5.72,
+"2024": 1.5,
+"2025": 12.08
+},
+"bctstrategicmpfscheme|invescocapitalstablefundunitclassh": {
+"2021": -2.37,
+"2022": -14.34,
+"2023": 5.84,
+"2024": 1.62,
+"2025": 12.22
+},
+"bctstrategicmpfscheme|invescocoreaccumulationfundunitclassa": {
+"2021": 10.05,
+"2022": -16.61,
+"2023": 16.16,
+"2024": 11.13,
+"2025": 15.8
+},
+"bctstrategicmpfscheme|invescocoreaccumulationfundunitclassh": {
+"2021": 10.05,
+"2022": -16.61,
+"2023": 16.16,
+"2024": 11.13,
+"2025": 15.8
+},
+"bctstrategicmpfscheme|invescoglobalbondfundunitclassa": {
+"2021": -4.1,
+"2022": -12.99,
+"2023": 5.86,
+"2024": -1.54,
+"2025": 5.97
+},
+"bctstrategicmpfscheme|invescoglobalbondfundunitclassh": {
+"2021": -3.99,
+"2022": -12.89,
+"2023": 5.98,
+"2024": -1.42,
+"2025": 6.09
+},
+"bctstrategicmpfscheme|invescoglobalindextrackingfundunitclassa": {
+"2024": 15.89,
+"2025": 18.67
+},
+"bctstrategicmpfscheme|invescoglobalindextrackingfundunitclassh": {
+"2024": 15.89,
+"2025": 18.67
+},
+"bctstrategicmpfscheme|invescogrowthfundunitclassa": {
+"2021": 0.94,
+"2022": -17.78,
+"2023": 5.63,
+"2024": 7.94,
+"2025": 24.91
+},
+"bctstrategicmpfscheme|invescogrowthfundunitclassh": {
+"2021": 1.06,
+"2022": -17.68,
+"2023": 5.75,
+"2024": 8.06,
+"2025": 25.05
+},
+"bctstrategicmpfscheme|invescohangsengindextrackingfundunitclassa": {
+"2021": -12.84,
+"2022": -13.17,
+"2023": -11.14,
+"2024": 21.79,
+"2025": 30.34
+},
+"bctstrategicmpfscheme|invescohangsengindextrackingfundunitclassh": {
+"2021": -12.81,
+"2022": -13.14,
+"2023": -11.1,
+"2024": 21.84,
+"2025": 30.4
+},
+"bctstrategicmpfscheme|invescohongkongandchinaequityfundunitclassa": {
+"2021": -18.64,
+"2022": -19.68,
+"2023": -19.97,
+"2024": 12.5,
+"2025": 30.82
+},
+"bctstrategicmpfscheme|invescohongkongandchinaequityfundunitclassh": {
+"2021": -18.54,
+"2022": -19.58,
+"2023": -19.88,
+"2024": 12.64,
+"2025": 30.98
+},
+"bctstrategicmpfscheme|invescompfconservativefundunitclassa": {
+"2021": 0.0,
+"2022": 0.42,
+"2023": 3.57,
+"2024": 3.61,
+"2025": 2.3
+},
+"bctstrategicmpfscheme|invescompfconservativefundunitclassh": {
+"2021": 0.0,
+"2022": 0.42,
+"2023": 3.57,
+"2024": 3.61,
+"2025": 2.3
+},
+"bctstrategicmpfscheme|invescormbbondfundunitclassa": {
+"2021": 2.21,
+"2022": -5.45,
+"2023": 2.55,
+"2024": 1.0,
+"2025": 5.94
+},
+"bctstrategicmpfscheme|invescormbbondfundunitclassh": {
+"2021": 2.34,
+"2022": -5.33,
+"2023": 2.67,
+"2024": 1.13,
+"2025": 6.06
+},
+"bctstrategicmpfscheme|invescousindextrackingfundunitclassa": {
+"2024": 21.69,
+"2025": 13.6
+},
+"bctstrategicmpfscheme|invescousindextrackingfundunitclassh": {
+"2024": 21.69,
+"2025": 13.6
+},
+"bea(mpf)industryscheme|bea(industryscheme)age65plusfund": {
+"2021": 0.97,
+"2022": -14.35,
+"2023": 7.57,
+"2024": 3.42,
+"2025": 5.95
+},
+"bea(mpf)industryscheme|bea(industryscheme)asianequityfund": {
+"2021": 0.03,
+"2022": -24.41,
+"2023": 4.75,
+"2024": 14.05,
+"2025": 33.14
+},
+"bea(mpf)industryscheme|bea(industryscheme)balancedfund": {
+"2021": -0.67,
+"2022": -17.27,
+"2023": 5.16,
+"2024": 5.24,
+"2025": 14.64
+},
+"bea(mpf)industryscheme|bea(industryscheme)coreaccumulationfund": {
+"2021": 9.54,
+"2022": -15.96,
+"2023": 14.63,
+"2024": 11.36,
+"2025": 12.45
+},
+"bea(mpf)industryscheme|bea(industryscheme)greaterchinaequityfund": {
+"2021": -4.43,
+"2022": -26.93,
+"2023": -6.94,
+"2024": 15.67,
+"2025": 35.56
+},
+"bea(mpf)industryscheme|bea(industryscheme)growthfund": {
+"2021": 1.12,
+"2022": -18.05,
+"2023": 5.62,
+"2024": 8.48,
+"2025": 19.6
+},
+"bea(mpf)industryscheme|bea(industryscheme)hongkongequityfund": {
+"2021": -15.66,
+"2022": -24.51,
+"2023": -15.36,
+"2024": 16.63,
+"2025": 34.21
+},
+"bea(mpf)industryscheme|bea(industryscheme)mpfconservativefund": {
+"2021": 0.01,
+"2022": 0.35,
+"2023": 3.42,
+"2024": 3.41,
+"2025": 1.92
+},
+"bea(mpf)industryscheme|bea(industryscheme)rmb&hkdmoneymarketfund": {
+"2021": 2.56,
+"2022": -4.05,
+"2023": 1.1,
+"2024": 0.14,
+"2025": 4.3
+},
+"bea(mpf)industryscheme|bea(industryscheme)stablefund": {
+"2021": -2.33,
+"2022": -15.95,
+"2023": 4.49,
+"2024": 2.09,
+"2025": 10.11
+},
+"bea(mpf)industryscheme|beachinatrackerfund": {
+"2021": -22.11,
+"2022": -16.54,
+"2023": -12.35,
+"2024": 29.45,
+"2025": 24.59
+},
+"bea(mpf)industryscheme|beahongkongtrackerfund": {
+"2021": -12.36,
+"2022": -12.99,
+"2023": -10.92,
+"2024": 21.97,
+"2025": 30.51
+},
+"bea(mpf)mastertrustscheme|bea(mpf)age65plusfund": {
+"2021": 0.96,
+"2022": -14.35,
+"2023": 7.59,
+"2024": 3.42,
+"2025": 5.95
+},
+"bea(mpf)mastertrustscheme|bea(mpf)asianequityfund": {
+"2021": -0.17,
+"2022": -24.86,
+"2023": 4.82,
+"2024": 14.26,
+"2025": 33.6
+},
+"bea(mpf)mastertrustscheme|bea(mpf)balancedfund": {
+"2021": -0.66,
+"2022": -17.3,
+"2023": 5.18,
+"2024": 5.31,
+"2025": 14.72
+},
+"bea(mpf)mastertrustscheme|bea(mpf)conservativefund": {
+"2021": -0.01,
+"2022": 0.35,
+"2023": 3.4,
+"2024": 3.38,
+"2025": 1.94
+},
+"bea(mpf)mastertrustscheme|bea(mpf)coreaccumulationfund": {
+"2021": 9.54,
+"2022": -15.96,
+"2023": 14.64,
+"2024": 11.35,
+"2025": 12.45
+},
+"bea(mpf)mastertrustscheme|bea(mpf)europeanequityfund": {
+"2021": 14.37,
+"2022": -13.75,
+"2023": 15.56,
+"2024": 1.61,
+"2025": 28.4
+},
+"bea(mpf)mastertrustscheme|bea(mpf)globalbondfund": {
+"2021": -5.43,
+"2022": -15.72,
+"2023": 3.85,
+"2024": -2.7,
+"2025": 4.67
+},
+"bea(mpf)mastertrustscheme|bea(mpf)globalequityfund": {
+"2021": 17.68,
+"2022": -17.95,
+"2023": 20.67,
+"2024": 18.07,
+"2025": 18.21
+},
+"bea(mpf)mastertrustscheme|bea(mpf)greaterchinaequityfund": {
+"2021": -5.63,
+"2022": -26.84,
+"2023": -7.27,
+"2024": 16.3,
+"2025": 35.62
+},
+"bea(mpf)mastertrustscheme|bea(mpf)growthfund": {
+"2021": 1.1,
+"2022": -18.12,
+"2023": 5.64,
+"2024": 8.53,
+"2025": 19.65
+},
+"bea(mpf)mastertrustscheme|bea(mpf)hongkongequityfund": {
+"2021": -15.76,
+"2022": -24.51,
+"2023": -15.53,
+"2024": 16.65,
+"2025": 34.19
+},
+"bea(mpf)mastertrustscheme|bea(mpf)japanequityfund": {
+"2021": 3.89,
+"2022": -14.1,
+"2023": 21.72,
+"2024": 13.77,
+"2025": 23.71
+},
+"bea(mpf)mastertrustscheme|bea(mpf)northamericanequityfund": {
+"2021": 26.17,
+"2022": -19.33,
+"2023": 23.07,
+"2024": 20.5,
+"2025": 16.82
+},
+"bea(mpf)mastertrustscheme|bea(mpf)rmb&hkdmoneymarketfund": {
+"2021": 2.66,
+"2022": -4.15,
+"2023": 1.17,
+"2024": 0.43,
+"2025": 4.19
+},
+"bea(mpf)mastertrustscheme|bea(mpf)stablefund": {
+"2021": -2.33,
+"2022": -16.0,
+"2023": 4.49,
+"2024": 2.08,
+"2025": 10.11
+},
+"bea(mpf)mastertrustscheme|beachinatrackerfund": {
+"2021": -22.21,
+"2022": -16.58,
+"2023": -12.44,
+"2024": 29.29,
+"2025": 24.49
+},
+"bea(mpf)mastertrustscheme|beahongkongtrackerfund": {
+"2021": -12.43,
+"2022": -13.11,
+"2023": -10.97,
+"2024": 21.8,
+"2025": 30.54
+},
+"bea(mpf)valuescheme|beaage65plusfund": {
+"2021": 0.82,
+"2022": -14.39,
+"2023": 7.51,
+"2024": 3.31,
+"2025": 5.92
+},
+"bea(mpf)valuescheme|beaasianequityfund": {
+"2021": -4.33,
+"2022": -24.21,
+"2023": 4.82,
+"2024": 13.23,
+"2025": 34.32
+},
+"bea(mpf)valuescheme|beabalancedfund": {
+"2021": 0.76,
+"2022": -17.54,
+"2023": 6.45,
+"2024": 6.39,
+"2025": 16.92
+},
+"bea(mpf)valuescheme|beacoreaccumulationfund": {
+"2021": 9.45,
+"2022": -16.0,
+"2023": 14.58,
+"2024": 11.31,
+"2025": 12.38
+},
+"bea(mpf)valuescheme|beaglobalbondfund": {
+"2021": -5.92,
+"2022": -16.28,
+"2023": 3.72,
+"2024": -3.39,
+"2025": 4.56
+},
+"bea(mpf)valuescheme|beaglobalequityfund": {
+"2021": 17.94,
+"2022": -17.78,
+"2023": 21.0,
+"2024": 18.59,
+"2025": 18.19
+},
+"bea(mpf)valuescheme|beagreaterchinaequityfund": {
+"2021": -3.9,
+"2022": -26.34,
+"2023": -6.61,
+"2024": 16.15,
+"2025": 36.54
+},
+"bea(mpf)valuescheme|beagrowthfund": {
+"2021": 2.99,
+"2022": -18.74,
+"2023": 7.24,
+"2024": 9.74,
+"2025": 22.07
+},
+"bea(mpf)valuescheme|beahongkongtrackerfund": {
+"2021": -12.59,
+"2022": -13.3,
+"2023": -11.12,
+"2024": 21.59,
+"2025": 30.3
+},
+"bea(mpf)valuescheme|beampfconservativefund": {
+"2021": 0.02,
+"2022": 0.35,
+"2023": 3.49,
+"2024": 3.45,
+"2025": 1.85
+},
+"bea(mpf)valuescheme|beastablefund": {
+"2021": -1.38,
+"2022": -16.27,
+"2023": 5.67,
+"2024": 3.05,
+"2025": 12.11
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialage65plusfund": {
+"2021": 1.06,
+"2022": -14.69,
+"2023": 7.44,
+"2024": 3.51,
+"2025": 5.83
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialasiaequityfund": {
+"2021": 0.22,
+"2022": -16.96,
+"2023": 5.0,
+"2024": 10.12,
+"2025": 28.23
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialbalancedfund": {
+"2021": 0.48,
+"2022": -15.58,
+"2023": 5.6,
+"2024": 3.81,
+"2025": 16.69
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialbondfund": {
+"2021": -5.57,
+"2022": -16.7,
+"2023": 3.61,
+"2024": -2.66,
+"2025": 5.16
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialchinaequityfund": {
+"2021": -16.17,
+"2022": -21.49,
+"2023": -16.27,
+"2024": 19.65,
+"2025": 30.47
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialcoreaccumulationfund": {
+"2021": 9.66,
+"2022": -15.96,
+"2023": 14.39,
+"2024": 9.73,
+"2025": 13.89
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialcsihk100trackerfund": {
+"2021": -14.81,
+"2022": -16.43,
+"2023": -11.13,
+"2024": 20.54,
+"2025": 32.44
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialeuropeanindextrackingfund": {
+"2021": 17.62,
+"2022": -13.32,
+"2023": 17.42,
+"2024": 2.8,
+"2025": 29.27
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialglobalequityfund": {
+"2021": 18.08,
+"2022": -17.89,
+"2023": 19.93,
+"2024": 15.06,
+"2025": 19.77
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialgrowthfund": {
+"2021": 4.54,
+"2022": -16.06,
+"2023": 7.56,
+"2024": 10.48,
+"2025": 25.62
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialhongkongequityfund": {
+"2021": -15.5,
+"2022": -17.19,
+"2023": -12.64,
+"2024": 17.33,
+"2025": 33.7
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialhongkongstableretirementfund": {
+"2023": 6.57,
+"2024": 4.76,
+"2025": 7.38
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialjapanequityfund": {
+"2021": 3.14,
+"2022": -13.0,
+"2023": 21.74,
+"2024": 11.31,
+"2025": 24.6
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialmpfconservativefund": {
+"2021": 0.0,
+"2022": 0.55,
+"2023": 3.74,
+"2024": 3.82,
+"2025": 2.32
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialmpfrmb&hkdmoneymarketfund": {
+"2021": 3.25,
+"2022": -2.75,
+"2023": 1.43,
+"2024": 1.02,
+"2025": 4.86
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialnorthamericaindextrackingfund": {
+"2021": 25.56,
+"2022": -20.11,
+"2023": 24.3,
+"2024": 21.9,
+"2025": 16.49
+},
+"bocprudentialeasychoicemandatoryprovidentfundscheme|bocprudentialstablefund": {
+"2021": -1.95,
+"2022": -16.1,
+"2023": 4.71,
+"2024": 0.76,
+"2025": 11.94
+},
+"chinalifempfmastertrustscheme|chinalifeage65plusfund": {
+"2021": 0.66,
+"2022": -15.18,
+"2023": 8.47,
+"2024": 3.85,
+"2025": 7.1
+},
+"chinalifempfmastertrustscheme|chinalifebalancedfund": {
+"2021": 0.11,
+"2022": -19.56,
+"2023": 4.24,
+"2024": 7.46,
+"2025": 17.27
+},
+"chinalifempfmastertrustscheme|chinalifecoreaccumulationfund": {
+"2021": 9.91,
+"2022": -16.59,
+"2023": 16.07,
+"2024": 11.05,
+"2025": 15.8
+},
+"chinalifempfmastertrustscheme|chinalifegreaterchinaequityfund": {
+"2022": -26.83,
+"2023": -9.41,
+"2024": 13.11,
+"2025": 33.54
+},
+"chinalifempfmastertrustscheme|chinalifegrowthfund": {
+"2021": 1.4,
+"2022": -20.63,
+"2023": 4.5,
+"2024": 10.28,
+"2025": 20.62
+},
+"chinalifempfmastertrustscheme|chinalifehongkongequityfund": {
+"2021": -15.68,
+"2022": -18.49,
+"2023": -15.53,
+"2024": 18.04,
+"2025": 30.39
+},
+"chinalifempfmastertrustscheme|chinalifejoyfulretirementguaranteedfund": {
+"2021": -2.5,
+"2022": -9.7,
+"2023": 3.51,
+"2024": 3.57,
+"2025": 6.18
+},
+"chinalifempfmastertrustscheme|chinalifempfconservativefund": {
+"2021": 0.0,
+"2022": 0.32,
+"2023": 3.2,
+"2024": 3.43,
+"2025": 2.32
+},
+"chinalifempfmastertrustscheme|chinaliferetireeasyglobalequityfund": {
+"2021": 0.47,
+"2022": -21.57,
+"2023": 34.98,
+"2024": 15.79,
+"2025": 15.32
+},
+"chinalifempfmastertrustscheme|chinalifeusequityfund": {
+"2022": -33.04,
+"2023": 34.88,
+"2024": 18.47,
+"2025": 14.62
+},
+"fidelityretirementmastertrust|age65plusfund": {
+"2021": 0.74,
+"2022": -14.99,
+"2023": 7.28,
+"2024": 3.42,
+"2025": 5.17
+},
+"fidelityretirementmastertrust|americasequityfund": {
+"2024": 22.75,
+"2025": 15.4
+},
+"fidelityretirementmastertrust|asiapacificequityfund": {
+"2021": -3.38,
+"2022": -21.62,
+"2023": 9.54,
+"2024": 11.43,
+"2025": 23.17
+},
+"fidelityretirementmastertrust|balancedfund": {
+"2021": -0.01,
+"2022": -19.62,
+"2023": 4.19,
+"2024": 7.26,
+"2025": 17.01
+},
+"fidelityretirementmastertrust|capitalstablefund": {
+"2021": -2.4,
+"2022": -17.94,
+"2023": 4.16,
+"2024": 2.04,
+"2025": 9.26
+},
+"fidelityretirementmastertrust|coreaccumulationfund": {
+"2021": 9.46,
+"2022": -16.6,
+"2023": 14.03,
+"2024": 9.7,
+"2025": 13.29
+},
+"fidelityretirementmastertrust|europeanequityfund": {
+"2024": -0.34,
+"2025": 19.78
+},
+"fidelityretirementmastertrust|fidelityhongkongtrackerfund": {
+"2021": -12.52,
+"2022": -13.21,
+"2023": -11.08,
+"2024": 21.69,
+"2025": 30.31
+},
+"fidelityretirementmastertrust|fidelitysaveeasy2025fund": {
+"2021": 0.99,
+"2022": -20.04,
+"2023": 4.32,
+"2024": 4.33,
+"2025": 10.03
+},
+"fidelityretirementmastertrust|fidelitysaveeasy2030fund": {
+"2021": 1.1,
+"2022": -20.58,
+"2023": 4.39,
+"2024": 9.55,
+"2025": 19.35
+},
+"fidelityretirementmastertrust|fidelitysaveeasy2035fund": {
+"2021": 1.22,
+"2022": -20.88,
+"2023": 4.32,
+"2024": 10.5,
+"2025": 20.87
+},
+"fidelityretirementmastertrust|fidelitysaveeasy2040fund": {
+"2021": 1.31,
+"2022": -20.93,
+"2023": 4.41,
+"2024": 10.97,
+"2025": 22.06
+},
+"fidelityretirementmastertrust|fidelitysaveeasy2045fund": {
+"2021": 1.06,
+"2022": -21.02,
+"2023": 4.41,
+"2024": 10.76,
+"2025": 22.03
+},
+"fidelityretirementmastertrust|fidelitysaveeasy2050fund": {
+"2021": 1.03,
+"2022": -21.09,
+"2023": 4.31,
+"2024": 10.89,
+"2025": 22.54
+},
+"fidelityretirementmastertrust|globalequityfund": {
+"2021": 15.76,
+"2022": -23.83,
+"2023": 18.21,
+"2024": 15.28,
+"2025": 17.33
+},
+"fidelityretirementmastertrust|growthfund": {
+"2021": 1.35,
+"2022": -20.72,
+"2023": 4.46,
+"2024": 10.05,
+"2025": 20.41
+},
+"fidelityretirementmastertrust|hongkongbondfund": {
+"2021": -0.77,
+"2022": -10.26,
+"2023": 6.56,
+"2024": 3.29,
+"2025": 6.11
+},
+"fidelityretirementmastertrust|hongkongequityfund": {
+"2021": -15.94,
+"2022": -19.03,
+"2023": -16.18,
+"2024": 16.83,
+"2025": 30.03
+},
+"fidelityretirementmastertrust|mpfconservativefund": {
+"2021": 0.0,
+"2022": 0.08,
+"2023": 3.03,
+"2024": 3.55,
+"2025": 2.08
+},
+"fidelityretirementmastertrust|retireeasyfund": {
+"2022": -18.92,
+"2023": 8.0,
+"2024": 5.17,
+"2025": 9.29
+},
+"fidelityretirementmastertrust|rmbbondfund": {
+"2021": 1.51,
+"2022": -7.71,
+"2023": 1.42,
+"2024": 1.0,
+"2025": 6.39
+},
+"fidelityretirementmastertrust|stablegrowthfund": {
+"2021": -1.25,
+"2022": -19.07,
+"2023": 4.26,
+"2024": 4.32,
+"2025": 13.28
+},
+"fidelityretirementmastertrust|worldbondfund": {
+"2021": -5.34,
+"2022": -18.21,
+"2023": 4.3,
+"2024": -3.65,
+"2025": 4.49
+},
+"haitongmpfretirementfund|haitongage65plusfundclassa": {
+"2021": 1.88,
+"2022": -15.42,
+"2023": 9.02,
+"2024": 6.27,
+"2025": 9.51
+},
+"haitongmpfretirementfund|haitongage65plusfundclasst": {
+"2021": 1.88,
+"2022": -15.42,
+"2023": 9.02,
+"2024": 6.27,
+"2025": 9.51
+},
+"haitongmpfretirementfund|haitongasiapacificfundclassa": {
+"2021": 0.86,
+"2022": -22.73,
+"2023": 2.77,
+"2024": 13.26,
+"2025": 29.66
+},
+"haitongmpfretirementfund|haitongasiapacificfundclasst": {
+"2021": 0.92,
+"2022": -22.7,
+"2023": 2.79,
+"2024": 13.37,
+"2025": 29.66
+},
+"haitongmpfretirementfund|haitongcoreaccumulationfundclassa": {
+"2021": 11.59,
+"2022": -21.34,
+"2023": 15.83,
+"2024": 15.52,
+"2025": 18.67
+},
+"haitongmpfretirementfund|haitongcoreaccumulationfundclasst": {
+"2021": 11.58,
+"2022": -21.32,
+"2023": 15.8,
+"2024": 15.55,
+"2025": 18.65
+},
+"haitongmpfretirementfund|haitongglobaldiversificationfundclassa": {
+"2021": 20.65,
+"2022": -27.37,
+"2023": 21.71,
+"2024": 23.51,
+"2025": 25.16
+},
+"haitongmpfretirementfund|haitongglobaldiversificationfundclasst": {
+"2021": 20.79,
+"2022": -27.26,
+"2023": 21.77,
+"2024": 23.64,
+"2025": 25.29
+},
+"haitongmpfretirementfund|haitonghongkongsarfundclassa": {
+"2021": -9.05,
+"2022": -15.72,
+"2023": -16.33,
+"2024": 14.98,
+"2025": 30.82
+},
+"haitongmpfretirementfund|haitonghongkongsarfundclasst": {
+"2021": -8.98,
+"2022": -15.65,
+"2023": -16.27,
+"2024": 15.09,
+"2025": 30.92
+},
+"haitongmpfretirementfund|haitongkoreafundclassa": {
+"2021": -1.65,
+"2022": -24.3,
+"2023": 16.69,
+"2024": -8.23,
+"2025": 84.85
+},
+"haitongmpfretirementfund|haitongkoreafundclasst": {
+"2021": -1.65,
+"2022": -24.29,
+"2023": 16.68,
+"2024": -8.21,
+"2025": 84.79
+},
+"haitongmpfretirementfund|haitongmpfconservativefundclassa": {
+"2021": 0.09,
+"2022": 0.27,
+"2023": 3.53,
+"2024": 3.58,
+"2025": 2.3
+},
+"haitongmpfretirementfund|haitongmpfconservativefundclasst": {
+"2021": 0.0,
+"2022": 0.43,
+"2023": 3.55,
+"2024": 3.6,
+"2025": 2.34
+},
+"hangsengmandatoryprovidentfundsupertrustplus|age65plusfund": {
+"2021": 1.39,
+"2022": -13.21,
+"2023": 7.15,
+"2024": 2.56,
+"2025": 6.28
+},
+"hangsengmandatoryprovidentfundsupertrustplus|asiapacificequityfund": {
+"2021": -0.49,
+"2022": -25.41,
+"2023": -1.28,
+"2024": 8.43,
+"2025": 23.43
+},
+"hangsengmandatoryprovidentfundsupertrustplus|balancedfund": {
+"2021": 1.21,
+"2022": -14.08,
+"2023": 5.51,
+"2024": 7.16,
+"2025": 20.43
+},
+"hangsengmandatoryprovidentfundsupertrustplus|chineseequityfund": {
+"2021": -18.24,
+"2022": -25.6,
+"2023": -18.15,
+"2024": 15.75,
+"2025": 30.43
+},
+"hangsengmandatoryprovidentfundsupertrustplus|coreaccumulationfund": {
+"2021": 11.28,
+"2022": -14.53,
+"2023": 14.29,
+"2024": 7.92,
+"2025": 14.05
+},
+"hangsengmandatoryprovidentfundsupertrustplus|europeanequityfund": {
+"2021": 15.84,
+"2022": -14.76,
+"2023": 17.89,
+"2024": -1.57,
+"2025": 30.89
+},
+"hangsengmandatoryprovidentfundsupertrustplus|globalbondfund": {
+"2021": -5.84,
+"2022": -15.49,
+"2023": 4.49,
+"2024": -2.72,
+"2025": 5.68
+},
+"hangsengmandatoryprovidentfundsupertrustplus|globalequityfund": {
+"2021": 21.63,
+"2022": -17.28,
+"2023": 22.11,
+"2024": 13.97,
+"2025": 20.64
+},
+"hangsengmandatoryprovidentfundsupertrustplus|globalretirementincomefund": {},
+"hangsengmandatoryprovidentfundsupertrustplus|growthfund": {
+"2021": 2.93,
+"2022": -14.92,
+"2023": 5.54,
+"2024": 9.69,
+"2025": 24.97
+},
+"hangsengmandatoryprovidentfundsupertrustplus|guaranteedfund": {
+"2021": -2.78,
+"2022": -6.77,
+"2023": 2.15,
+"2024": 2.61,
+"2025": 4.3
+},
+"hangsengmandatoryprovidentfundsupertrustplus|hangsengchinaenterprisesindextrackingfund": {
+"2021": -21.99,
+"2022": -16.47,
+"2023": -11.71,
+"2024": 29.67,
+"2025": 25.17
+},
+"hangsengmandatoryprovidentfundsupertrustplus|hangsengindextrackingfund": {
+"2021": -12.59,
+"2022": -13.1,
+"2023": -11.29,
+"2024": 21.41,
+"2025": 31.14
+},
+"hangsengmandatoryprovidentfundsupertrustplus|hongkongandchineseequityfund": {
+"2021": -14.49,
+"2022": -16.34,
+"2023": -14.46,
+"2024": 15.11,
+"2025": 33.2
+},
+"hangsengmandatoryprovidentfundsupertrustplus|mpfconservativefund": {
+"2021": 0.0,
+"2022": 0.39,
+"2023": 3.72,
+"2024": 3.81,
+"2025": 2.38
+},
+"hangsengmandatoryprovidentfundsupertrustplus|northamericanequityfund": {
+"2021": 26.42,
+"2022": -19.04,
+"2023": 23.42,
+"2024": 21.31,
+"2025": 14.95
+},
+"hangsengmandatoryprovidentfundsupertrustplus|stablefund": {
+"2021": -2.6,
+"2022": -14.03,
+"2023": 4.32,
+"2024": 1.57,
+"2025": 11.08
+},
+"hangsengmandatoryprovidentfundsupertrustplus|valuechoiceasiapacificequitytrackerfund": {
+"2021": -0.48,
+"2022": -16.54,
+"2023": 5.8,
+"2024": 10.5,
+"2025": 28.58
+},
+"hangsengmandatoryprovidentfundsupertrustplus|valuechoicebalancedfund": {
+"2021": 1.11,
+"2022": -15.16,
+"2023": 6.89,
+"2024": 8.32,
+"2025": 21.13
+},
+"hangsengmandatoryprovidentfundsupertrustplus|valuechoiceeuropeequitytrackerfund": {
+"2021": 17.44,
+"2022": -13.68,
+"2023": 17.59,
+"2024": 3.28,
+"2025": 29.39
+},
+"hangsengmandatoryprovidentfundsupertrustplus|valuechoicenorthamericaequitytrackerfund": {
+"2021": 27.11,
+"2022": -19.81,
+"2023": 24.33,
+"2024": 22.4,
+"2025": 16.57
+},
+"hsbcmandatoryprovidentfundsupertrustplus|age65plusfund": {
+"2021": 1.39,
+"2022": -13.21,
+"2023": 7.15,
+"2024": 2.56,
+"2025": 6.28
+},
+"hsbcmandatoryprovidentfundsupertrustplus|asiapacificequityfund": {
+"2021": -0.49,
+"2022": -25.41,
+"2023": -1.28,
+"2024": 8.43,
+"2025": 23.43
+},
+"hsbcmandatoryprovidentfundsupertrustplus|balancedfund": {
+"2021": 1.21,
+"2022": -14.08,
+"2023": 5.51,
+"2024": 7.16,
+"2025": 20.43
+},
+"hsbcmandatoryprovidentfundsupertrustplus|chineseequityfund": {
+"2021": -18.24,
+"2022": -25.6,
+"2023": -18.15,
+"2024": 15.75,
+"2025": 30.43
+},
+"hsbcmandatoryprovidentfundsupertrustplus|coreaccumulationfund": {
+"2021": 11.28,
+"2022": -14.53,
+"2023": 14.29,
+"2024": 7.92,
+"2025": 14.05
+},
+"hsbcmandatoryprovidentfundsupertrustplus|europeanequityfund": {
+"2021": 15.84,
+"2022": -14.76,
+"2023": 17.89,
+"2024": -1.57,
+"2025": 30.89
+},
+"hsbcmandatoryprovidentfundsupertrustplus|globalbondfund": {
+"2021": -5.84,
+"2022": -15.49,
+"2023": 4.49,
+"2024": -2.72,
+"2025": 5.68
+},
+"hsbcmandatoryprovidentfundsupertrustplus|globalequityfund": {
+"2021": 21.63,
+"2022": -17.28,
+"2023": 22.11,
+"2024": 13.97,
+"2025": 20.64
+},
+"hsbcmandatoryprovidentfundsupertrustplus|globalretirementincomefund": {},
+"hsbcmandatoryprovidentfundsupertrustplus|growthfund": {
+"2021": 2.93,
+"2022": -14.92,
+"2023": 5.54,
+"2024": 9.69,
+"2025": 24.97
+},
+"hsbcmandatoryprovidentfundsupertrustplus|guaranteedfund": {
+"2021": -2.78,
+"2022": -6.77,
+"2023": 2.15,
+"2024": 2.61,
+"2025": 4.3
+},
+"hsbcmandatoryprovidentfundsupertrustplus|hangsengchinaenterprisesindextrackingfund": {
+"2021": -21.99,
+"2022": -16.47,
+"2023": -11.71,
+"2024": 29.67,
+"2025": 25.17
+},
+"hsbcmandatoryprovidentfundsupertrustplus|hangsengindextrackingfund": {
+"2021": -12.59,
+"2022": -13.1,
+"2023": -11.29,
+"2024": 21.41,
+"2025": 31.14
+},
+"hsbcmandatoryprovidentfundsupertrustplus|hongkongandchineseequityfund": {
+"2021": -14.49,
+"2022": -16.34,
+"2023": -14.46,
+"2024": 15.11,
+"2025": 33.2
+},
+"hsbcmandatoryprovidentfundsupertrustplus|mpfconservativefund": {
+"2021": 0.0,
+"2022": 0.39,
+"2023": 3.72,
+"2024": 3.81,
+"2025": 2.38
+},
+"hsbcmandatoryprovidentfundsupertrustplus|northamericanequityfund": {
+"2021": 26.42,
+"2022": -19.04,
+"2023": 23.42,
+"2024": 21.31,
+"2025": 14.95
+},
+"hsbcmandatoryprovidentfundsupertrustplus|stablefund": {
+"2021": -2.6,
+"2022": -14.03,
+"2023": 4.32,
+"2024": 1.57,
+"2025": 11.08
+},
+"hsbcmandatoryprovidentfundsupertrustplus|valuechoiceasiapacificequitytrackerfund": {
+"2021": -0.48,
+"2022": -16.54,
+"2023": 5.8,
+"2024": 10.5,
+"2025": 28.58
+},
+"hsbcmandatoryprovidentfundsupertrustplus|valuechoicebalancedfund": {
+"2021": 1.11,
+"2022": -15.16,
+"2023": 6.89,
+"2024": 8.32,
+"2025": 21.13
+},
+"hsbcmandatoryprovidentfundsupertrustplus|valuechoiceeuropeequitytrackerfund": {
+"2021": 17.44,
+"2022": -13.68,
+"2023": 17.59,
+"2024": 3.28,
+"2025": 29.39
+},
+"hsbcmandatoryprovidentfundsupertrustplus|valuechoicenorthamericaequitytrackerfund": {
+"2021": 27.11,
+"2022": -19.81,
+"2023": 24.33,
+"2024": 22.4,
+"2025": 16.57
+},
+"manulifeglobalselect(mpf)scheme|manulifempf2025retirementfund": {
+"2021": 1.84,
+"2022": -19.25,
+"2023": 5.74,
+"2024": 7.17,
+"2025": 13.99
+},
+"manulifeglobalselect(mpf)scheme|manulifempf2030retirementfund": {
+"2021": 3.57,
+"2022": -21.24,
+"2023": 7.42,
+"2024": 9.42,
+"2025": 18.41
+},
+"manulifeglobalselect(mpf)scheme|manulifempf2035retirementfund": {
+"2021": 4.63,
+"2022": -22.23,
+"2023": 7.88,
+"2024": 11.15,
+"2025": 21.18
+},
+"manulifeglobalselect(mpf)scheme|manulifempf2040retirementfund": {
+"2021": 5.1,
+"2022": -22.81,
+"2023": 7.68,
+"2024": 13.08,
+"2025": 23.9
+},
+"manulifeglobalselect(mpf)scheme|manulifempf2045retirementfund": {
+"2021": 5.26,
+"2022": -22.74,
+"2023": 7.76,
+"2024": 13.04,
+"2025": 24.08
+},
+"manulifeglobalselect(mpf)scheme|manulifempfage65plusfund": {
+"2021": 1.05,
+"2022": -14.74,
+"2023": 7.16,
+"2024": 3.09,
+"2025": 5.79
+},
+"manulifeglobalselect(mpf)scheme|manulifempfaggressivefund": {
+"2021": 4.31,
+"2022": -23.47,
+"2023": 8.0,
+"2024": 9.61,
+"2025": 22.01
+},
+"manulifeglobalselect(mpf)scheme|manulifempfchinavaluefund": {
+"2021": -10.44,
+"2022": -27.77,
+"2023": -8.09,
+"2024": 13.34,
+"2025": 37.73
+},
+"manulifeglobalselect(mpf)scheme|manulifempfconservativefund": {
+"2021": 0.01,
+"2022": 0.51,
+"2023": 3.78,
+"2024": 3.76,
+"2025": 2.49
+},
+"manulifeglobalselect(mpf)scheme|manulifempfcoreaccumulationfund": {
+"2021": 9.79,
+"2022": -16.16,
+"2023": 14.23,
+"2024": 9.63,
+"2025": 13.75
+},
+"manulifeglobalselect(mpf)scheme|manulifempfeuropeanequityfund": {
+"2021": 27.29,
+"2022": -31.12,
+"2023": 23.66,
+"2024": -2.81,
+"2025": 14.83
+},
+"manulifeglobalselect(mpf)scheme|manulifempffidelitygrowthfund": {
+"2021": 1.04,
+"2022": -20.9,
+"2023": 4.16,
+"2024": 9.7,
+"2025": 20.01
+},
+"manulifeglobalselect(mpf)scheme|manulifempffidelitystablegrowthfund": {
+"2021": -1.57,
+"2022": -19.26,
+"2023": 3.96,
+"2024": 3.99,
+"2025": 12.9
+},
+"manulifeglobalselect(mpf)scheme|manulifempfgrowthfund": {
+"2021": 2.38,
+"2022": -21.44,
+"2023": 6.29,
+"2024": 7.24,
+"2025": 18.43
+},
+"manulifeglobalselect(mpf)scheme|manulifempfhangsengindexesgfund": {
+"2021": -12.64,
+"2022": -13.21,
+"2023": -13.34,
+"2024": 11.13,
+"2025": 31.02
+},
+"manulifeglobalselect(mpf)scheme|manulifempfhealthcarefund": {
+"2021": 18.86,
+"2022": -6.06,
+"2023": 3.95,
+"2024": -1.55,
+"2025": 18.28
+},
+"manulifeglobalselect(mpf)scheme|manulifempfhongkongbondfund": {
+"2021": -1.54,
+"2022": -9.46,
+"2023": 5.65,
+"2024": 2.6,
+"2025": 6.66
+},
+"manulifeglobalselect(mpf)scheme|manulifempfhongkongequityfund": {
+"2021": -15.79,
+"2022": -22.39,
+"2023": -14.97,
+"2024": 14.12,
+"2025": 32.02
+},
+"manulifeglobalselect(mpf)scheme|manulifempfinternationalbondfund": {
+"2021": -5.05,
+"2022": -16.11,
+"2023": 5.03,
+"2024": -2.83,
+"2025": 5.24
+},
+"manulifeglobalselect(mpf)scheme|manulifempfinternationalequityfund": {
+"2021": 16.98,
+"2022": -28.29,
+"2023": 26.51,
+"2024": 15.06,
+"2025": 15.15
+},
+"manulifeglobalselect(mpf)scheme|manulifempfjapanequityfund": {
+"2021": 9.64,
+"2022": -11.3,
+"2023": 24.82,
+"2024": 21.29,
+"2025": 20.77
+},
+"manulifeglobalselect(mpf)scheme|manulifempfnorthamericanequityfund": {
+"2021": 23.04,
+"2022": -31.94,
+"2023": 38.69,
+"2024": 21.23,
+"2025": 12.15
+},
+"manulifeglobalselect(mpf)scheme|manulifempfpacificasiaequityfund": {
+"2021": 1.06,
+"2022": -17.17,
+"2023": 5.55,
+"2024": 11.8,
+"2025": 23.96
+},
+"manulifeglobalselect(mpf)scheme|manulifempfretirementincomefund": {
+"2021": -2.22,
+"2022": -19.68,
+"2023": 1.01,
+"2024": 0.19,
+"2025": 7.23
+},
+"manulifeglobalselect(mpf)scheme|manulifempfrmbbondfund": {
+"2021": 2.81,
+"2022": -6.01,
+"2023": 2.59,
+"2024": 1.37,
+"2025": 7.27
+},
+"manulifeglobalselect(mpf)scheme|manulifempfsmartretirementfund": {
+"2021": 1.41,
+"2022": -18.74,
+"2023": 6.0,
+"2024": 6.06,
+"2025": 13.54
+},
+"manulifeglobalselect(mpf)scheme|manulifempfstablefund": {
+"2021": -1.72,
+"2022": -15.23,
+"2023": 4.21,
+"2024": 4.64,
+"2025": 10.89
+},
+"manulifeglobalselect(mpf)scheme|manulifempfsustainablepacificasiabondfund": {
+"2021": -2.7,
+"2022": -10.91,
+"2023": 3.2,
+"2024": 1.9,
+"2025": 6.6
+},
+"manuliferetirechoice(mpf)scheme|allianzasianfundclassa": {
+"2021": -8.9,
+"2022": -21.06,
+"2023": 2.59,
+"2024": 3.33,
+"2025": 31.53
+},
+"manuliferetirechoice(mpf)scheme|allianzasianfundclassb": {
+"2021": -8.72,
+"2022": -20.9,
+"2023": 2.79,
+"2024": 3.54,
+"2025": 31.79
+},
+"manuliferetirechoice(mpf)scheme|allianzasianfundclasst": {
+"2021": -8.69,
+"2022": -20.88,
+"2023": 2.83,
+"2024": 3.57,
+"2025": 31.83
+},
+"manuliferetirechoice(mpf)scheme|allianzbalancedfundclassa": {
+"2021": 1.81,
+"2022": -15.93,
+"2023": 4.91,
+"2024": 7.78,
+"2025": 20.54
+},
+"manuliferetirechoice(mpf)scheme|allianzbalancedfundclassb": {
+"2021": 2.02,
+"2022": -15.77,
+"2023": 5.12,
+"2024": 8.0,
+"2025": 20.78
+},
+"manuliferetirechoice(mpf)scheme|allianzbalancedfundclasst": {
+"2021": 2.05,
+"2022": -15.74,
+"2023": 5.15,
+"2024": 8.03,
+"2025": 20.81
+},
+"manuliferetirechoice(mpf)scheme|allianzcapitalstablefundclassa": {
+"2021": -1.55,
+"2022": -14.63,
+"2023": 4.33,
+"2024": 2.0,
+"2025": 11.22
+},
+"manuliferetirechoice(mpf)scheme|allianzcapitalstablefundclassb": {
+"2021": -1.35,
+"2022": -14.46,
+"2023": 4.53,
+"2024": 2.21,
+"2025": 11.45
+},
+"manuliferetirechoice(mpf)scheme|allianzcapitalstablefundclasst": {
+"2021": -1.32,
+"2022": -14.43,
+"2023": 4.57,
+"2024": 2.24,
+"2025": 11.48
+},
+"manuliferetirechoice(mpf)scheme|allianzflexibalancedfundclassa": {
+"2021": 5.56,
+"2022": -7.39,
+"2023": 3.44,
+"2024": 2.97,
+"2025": 8.51
+},
+"manuliferetirechoice(mpf)scheme|allianzflexibalancedfundclassb": {
+"2021": 5.77,
+"2022": -7.2,
+"2023": 3.65,
+"2024": 3.18,
+"2025": 8.72
+},
+"manuliferetirechoice(mpf)scheme|allianzflexibalancedfundclasst": {
+"2021": 5.81,
+"2022": -7.18,
+"2023": 3.68,
+"2024": 3.21,
+"2025": 8.75
+},
+"manuliferetirechoice(mpf)scheme|allianzgreaterchinafundclassa": {
+"2021": -10.73,
+"2022": -23.1,
+"2023": -7.33,
+"2024": 12.2,
+"2025": 36.84
+},
+"manuliferetirechoice(mpf)scheme|allianzgreaterchinafundclassb": {
+"2021": -10.55,
+"2022": -22.95,
+"2023": -7.14,
+"2024": 12.43,
+"2025": 37.11
+},
+"manuliferetirechoice(mpf)scheme|allianzgreaterchinafundclasst": {
+"2021": -10.52,
+"2022": -22.93,
+"2023": -7.12,
+"2024": 12.46,
+"2025": 37.15
+},
+"manuliferetirechoice(mpf)scheme|allianzgrowthfundclassa": {
+"2021": 3.81,
+"2022": -16.99,
+"2023": 5.41,
+"2024": 10.75,
+"2025": 25.3
+},
+"manuliferetirechoice(mpf)scheme|allianzgrowthfundclassb": {
+"2021": 4.02,
+"2022": -16.83,
+"2023": 5.62,
+"2024": 10.98,
+"2025": 25.55
+},
+"manuliferetirechoice(mpf)scheme|allianzgrowthfundclasst": {
+"2021": 4.05,
+"2022": -16.8,
+"2023": 5.65,
+"2024": 11.01,
+"2025": 25.59
+},
+"manuliferetirechoice(mpf)scheme|allianzhongkongfundclassa": {
+"2021": -12.1,
+"2022": -14.23,
+"2023": -17.95,
+"2024": 15.13,
+"2025": 35.18
+},
+"manuliferetirechoice(mpf)scheme|allianzhongkongfundclassb": {
+"2021": -11.93,
+"2022": -14.06,
+"2023": -17.78,
+"2024": 15.36,
+"2025": 35.45
+},
+"manuliferetirechoice(mpf)scheme|allianzhongkongfundclasst": {
+"2021": -11.9,
+"2022": -14.03,
+"2023": -17.76,
+"2024": 15.4,
+"2025": 35.49
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfage65plusfundclassa": {
+"2021": 0.75,
+"2022": -15.07,
+"2023": 7.19,
+"2024": 3.41,
+"2025": 7.06
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfage65plusfundclassb": {
+"2021": 0.76,
+"2022": -15.08,
+"2023": 7.18,
+"2024": 3.42,
+"2025": 7.06
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfage65plusfundclasst": {
+"2021": 0.76,
+"2022": -15.08,
+"2023": 7.18,
+"2024": 3.42,
+"2025": 7.06
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfconservativefundclassa": {
+"2021": 0.0,
+"2022": 0.3,
+"2023": 2.92,
+"2024": 3.28,
+"2025": 1.82
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfconservativefundclassb": {
+"2021": 0.0,
+"2022": 0.3,
+"2023": 2.94,
+"2024": 3.28,
+"2025": 1.82
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfconservativefundclasst": {
+"2021": 0.0,
+"2022": 0.3,
+"2023": 3.04,
+"2024": 3.31,
+"2025": 1.85
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfcoreaccumulationfundclassa": {
+"2021": 10.53,
+"2022": -16.8,
+"2023": 13.99,
+"2024": 10.95,
+"2025": 14.79
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfcoreaccumulationfundclassb": {
+"2021": 10.54,
+"2022": -16.8,
+"2023": 14.01,
+"2024": 10.95,
+"2025": 14.79
+},
+"manuliferetirechoice(mpf)scheme|allianzmpfcoreaccumulationfundclasst": {
+"2021": 10.54,
+"2022": -16.8,
+"2023": 14.01,
+"2024": 10.95,
+"2025": 14.79
+},
+"manuliferetirechoice(mpf)scheme|allianzorientalpacificfundclassa": {
+"2021": 12.94,
+"2022": -20.24,
+"2023": 13.87,
+"2024": 1.14,
+"2025": 33.58
+},
+"manuliferetirechoice(mpf)scheme|allianzorientalpacificfundclassb": {
+"2021": 13.17,
+"2022": -20.08,
+"2023": 14.1,
+"2024": 1.34,
+"2025": 33.85
+},
+"manuliferetirechoice(mpf)scheme|allianzorientalpacificfundclasst": {
+"2021": 13.2,
+"2022": -20.05,
+"2023": 14.13,
+"2024": 1.37,
+"2025": 33.89
+},
+"manuliferetirechoice(mpf)scheme|allianzrmbmoneymarketfundclassa": {
+"2021": 2.21,
+"2022": -4.36,
+"2023": -0.14,
+"2024": -0.4,
+"2025": 4.28
+},
+"manuliferetirechoice(mpf)scheme|allianzrmbmoneymarketfundclassb": {
+"2021": 2.2,
+"2022": -4.36,
+"2023": -0.14,
+"2024": -0.4,
+"2025": 4.28
+},
+"manuliferetirechoice(mpf)scheme|allianzrmbmoneymarketfundclasst": {
+"2021": 2.23,
+"2022": -4.33,
+"2023": -0.11,
+"2024": -0.37,
+"2025": 4.31
+},
+"manuliferetirechoice(mpf)scheme|allianzstablegrowthfundclassa": {
+"2021": -0.06,
+"2022": -15.68,
+"2023": 4.66,
+"2024": 4.91,
+"2025": 16.02
+},
+"manuliferetirechoice(mpf)scheme|allianzstablegrowthfundclassb": {
+"2021": 0.14,
+"2022": -15.51,
+"2023": 4.88,
+"2024": 5.12,
+"2025": 16.25
+},
+"manuliferetirechoice(mpf)scheme|allianzstablegrowthfundclasst": {
+"2021": 0.17,
+"2022": -15.49,
+"2023": 4.91,
+"2024": 5.15,
+"2025": 16.29
+},
+"massmandatoryprovidentfundscheme|age65plusfund": {
+"2021": 0.65,
+"2022": -15.16,
+"2023": 8.36,
+"2024": 3.83,
+"2025": 7.09
+},
+"massmandatoryprovidentfundscheme|asianbondfund": {
+"2021": -1.49,
+"2022": -13.47,
+"2023": 6.55,
+"2024": 1.95,
+"2025": 7.16
+},
+"massmandatoryprovidentfundscheme|asianpacificequityfund": {
+"2021": -3.9,
+"2022": -20.89,
+"2023": 4.04,
+"2024": 10.38,
+"2025": 30.27
+},
+"massmandatoryprovidentfundscheme|coreaccumulationfund": {
+"2021": 9.99,
+"2022": -16.56,
+"2023": 16.07,
+"2024": 11.09,
+"2025": 15.82
+},
+"massmandatoryprovidentfundscheme|europeanequityfund": {
+"2021": 4.89,
+"2022": -11.19,
+"2023": 20.83,
+"2024": 4.15,
+"2025": 30.13
+},
+"massmandatoryprovidentfundscheme|globalbondfund": {
+"2021": -4.24,
+"2022": -13.57,
+"2023": 4.35,
+"2024": -3.88,
+"2025": 7.14
+},
+"massmandatoryprovidentfundscheme|globalequityfund": {
+"2021": 21.78,
+"2022": -22.96,
+"2023": 22.03,
+"2024": 15.15,
+"2025": 19.98
+},
+"massmandatoryprovidentfundscheme|globalgrowthfund": {
+"2021": 1.78,
+"2022": -15.99,
+"2023": 4.86,
+"2024": 7.82,
+"2025": 21.03
+},
+"massmandatoryprovidentfundscheme|globalstablefund": {
+"2021": -0.11,
+"2022": -15.72,
+"2023": 4.61,
+"2024": 4.97,
+"2025": 16.49
+},
+"massmandatoryprovidentfundscheme|greaterchinaequityfund": {
+"2021": -7.0,
+"2022": -29.01,
+"2023": -9.82,
+"2024": 12.78,
+"2025": 34.25
+},
+"massmandatoryprovidentfundscheme|guaranteedfund": {
+"2021": -3.37,
+"2022": -16.22,
+"2023": 2.35,
+"2024": 0.2,
+"2025": 9.42
+},
+"massmandatoryprovidentfundscheme|hongkongequitiesfund": {
+"2021": -12.2,
+"2022": -14.25,
+"2023": -17.97,
+"2024": 15.69,
+"2025": 34.97
+},
+"massmandatoryprovidentfundscheme|mpfconservativefund": {
+"2021": 0.0,
+"2022": 0.32,
+"2023": 3.26,
+"2024": 3.39,
+"2025": 2.01
+},
+"massmandatoryprovidentfundscheme|usequityfund": {
+"2021": 16.1,
+"2022": -36.96,
+"2023": 28.27,
+"2024": 21.77,
+"2025": 16.81
+},
+"mychoicemandatoryprovidentfundscheme|mychoiceage65plusfund": {
+"2021": 1.09,
+"2022": -14.45,
+"2023": 7.05,
+"2024": 3.47,
+"2025": 5.74
+},
+"mychoicemandatoryprovidentfundscheme|mychoiceamericasequityfund": {},
+"mychoicemandatoryprovidentfundscheme|mychoiceasiaequityfund": {
+"2021": -2.96,
+"2022": -21.24,
+"2023": 10.03,
+"2024": 11.87,
+"2025": 23.65
+},
+"mychoicemandatoryprovidentfundscheme|mychoicebalancedfund": {
+"2021": 0.63,
+"2022": -15.91,
+"2023": 5.18,
+"2024": 6.36,
+"2025": 19.29
+},
+"mychoicemandatoryprovidentfundscheme|mychoicechinaequityfund": {
+"2021": -6.33,
+"2022": -28.63,
+"2023": -9.37,
+"2024": 13.04,
+"2025": 34.08
+},
+"mychoicemandatoryprovidentfundscheme|mychoicechinesegovernmentandpolicybankbondindexfund": {},
+"mychoicemandatoryprovidentfundscheme|mychoicecoreaccumulationfund": {
+"2021": 9.78,
+"2022": -14.82,
+"2023": 13.32,
+"2024": 9.77,
+"2025": 13.38
+},
+"mychoicemandatoryprovidentfundscheme|mychoiceeuropeanqualitytrackerfund": {},
+"mychoicemandatoryprovidentfundscheme|mychoiceglobalbondfund": {
+"2021": -4.79,
+"2022": -17.75,
+"2023": 4.79,
+"2024": -3.17,
+"2025": 4.92
+},
+"mychoicemandatoryprovidentfundscheme|mychoiceglobalequityfund": {
+"2021": 18.49,
+"2022": -17.89,
+"2023": 18.05,
+"2024": 16.26,
+"2025": 19.34
+},
+"mychoicemandatoryprovidentfundscheme|mychoicegrowthfund": {
+"2021": 1.77,
+"2022": -20.28,
+"2023": 4.87,
+"2024": 10.54,
+"2025": 20.89
+},
+"mychoicemandatoryprovidentfundscheme|mychoicehkdbondfund": {
+"2021": -1.36,
+"2022": -9.04,
+"2023": 6.02,
+"2024": 2.98,
+"2025": 5.58
+},
+"mychoicemandatoryprovidentfundscheme|mychoicehongkongequityfund": {
+"2021": -15.51,
+"2022": -18.78,
+"2023": -15.76,
+"2024": 17.43,
+"2025": 30.45
+},
+"mychoicemandatoryprovidentfundscheme|mychoicehongkongtrackingfund": {
+"2021": -12.39,
+"2022": -13.45,
+"2023": -11.19,
+"2024": 21.63,
+"2025": 30.94
+},
+"mychoicemandatoryprovidentfundscheme|mychoicempfconservativefund": {
+"2021": 0.0,
+"2022": 0.2,
+"2023": 3.14,
+"2024": 3.47,
+"2025": 2.24
+},
+"mychoicemandatoryprovidentfundscheme|mychoicermb&hkdmoneymarketfund": {
+"2021": 2.76,
+"2022": -4.16,
+"2023": 0.13,
+"2024": -0.11,
+"2025": 4.5
+},
+"mychoicemandatoryprovidentfundscheme|mychoicestablefund": {
+"2021": -1.01,
+"2022": -16.04,
+"2023": 4.6,
+"2024": 3.16,
+"2025": 15.21
+},
+"shkpmpfemployersponsoredscheme|allianzchoicebalancedfund": {
+"2021": 2.42,
+"2022": -15.46,
+"2023": 5.39,
+"2024": 8.26,
+"2025": 21.09
+},
+"shkpmpfemployersponsoredscheme|allianzchoicestablegrowthfund": {
+"2021": 0.56,
+"2022": -15.2,
+"2023": 5.08,
+"2024": 5.45,
+"2025": 16.45
+},
+"shkpmpfemployersponsoredscheme|fidelitybalancedfund": {
+"2021": 0.55,
+"2022": -19.13,
+"2023": 4.65,
+"2024": 7.84,
+"2025": 17.55
+},
+"shkpmpfemployersponsoredscheme|fidelitystablegrowthfund": {
+"2021": -0.75,
+"2022": -18.6,
+"2023": 4.77,
+"2024": 4.95,
+"2025": 13.77
+},
+"shkpmpfemployersponsoredscheme|invescoglobalstablefund": {
+"2021": -2.04,
+"2022": -14.01,
+"2023": 6.16,
+"2024": 1.98,
+"2025": 12.49
+},
+"shkpmpfemployersponsoredscheme|invescompfconservativefund": {
+"2021": 0.01,
+"2022": 0.47,
+"2023": 3.63,
+"2024": 3.66,
+"2025": 2.36
+},
+"shkpmpfemployersponsoredscheme|manulifecareeraverageguaranteedfundshkp": {
+"2021": -2.06,
+"2022": -11.35,
+"2023": 3.08,
+"2024": 2.11,
+"2025": 5.8
+},
+"shkpmpfemployersponsoredscheme|schrodermpfage65plusfund": {
+"2021": 1.25,
+"2022": -14.31,
+"2023": 7.11,
+"2024": 3.55,
+"2025": 5.8
+},
+"shkpmpfemployersponsoredscheme|schrodermpfcoreaccumulationfund": {
+"2021": 9.93,
+"2022": -14.71,
+"2023": 13.38,
+"2024": 9.9,
+"2025": 13.49
+},
+"shkpmpfemployersponsoredscheme|shkpmpffund": {
+"2021": -2.57,
+"2022": -30.78,
+"2023": 13.29,
+"2024": 18.93,
+"2025": 18.18
+},
+"sunliferainbowmpfscheme|sunlifeftsempfhongkongindexfundclassa": {
+"2021": -16.53,
+"2022": -15.08,
+"2023": -12.61,
+"2024": 18.95,
+"2025": 36.27
+},
+"sunliferainbowmpfscheme|sunlifeftsempfhongkongindexfundclassb": {
+"2021": -16.53,
+"2022": -15.08,
+"2023": -12.61,
+"2024": 18.95,
+"2025": 36.27
+},
+"sunliferainbowmpfscheme|sunlifempfage65plusfund": {
+"2021": 1.1,
+"2022": -14.5,
+"2023": 7.08,
+"2024": 3.45,
+"2025": 5.72
+},
+"sunliferainbowmpfscheme|sunlifempfasianequityfundclassa": {
+"2021": -6.97,
+"2022": -22.05,
+"2023": 1.05,
+"2024": 3.77,
+"2025": 25.57
+},
+"sunliferainbowmpfscheme|sunlifempfasianequityfundclassb": {
+"2021": -6.78,
+"2022": -21.9,
+"2023": 1.26,
+"2024": 3.98,
+"2025": 25.82
+},
+"sunliferainbowmpfscheme|sunlifempfbalancedfundclassa": {
+"2021": 0.4,
+"2022": -18.69,
+"2023": 4.23,
+"2024": 2.24,
+"2025": 12.31
+},
+"sunliferainbowmpfscheme|sunlifempfbalancedfundclassb": {
+"2021": 0.6,
+"2022": -18.53,
+"2023": 4.44,
+"2024": 2.44,
+"2025": 12.54
+},
+"sunliferainbowmpfscheme|sunlifempfconservativefundclassa": {
+"2021": 0.0,
+"2022": 0.32,
+"2023": 3.63,
+"2024": 3.61,
+"2025": 2.11
+},
+"sunliferainbowmpfscheme|sunlifempfconservativefundclassb": {
+"2021": 0.0,
+"2022": 0.38,
+"2023": 3.64,
+"2024": 3.61,
+"2025": 2.11
+},
+"sunliferainbowmpfscheme|sunlifempfcoreaccumulationfund": {
+"2021": 9.72,
+"2022": -14.87,
+"2023": 13.28,
+"2024": 9.81,
+"2025": 13.39
+},
+"sunliferainbowmpfscheme|sunlifempfeuropeanequityfund": {
+"2024": 0.97,
+"2025": 30.63
+},
+"sunliferainbowmpfscheme|sunlifempfglobalbondfundclassa": {
+"2021": -3.65,
+"2022": -13.7,
+"2023": 4.83,
+"2024": -3.33,
+"2025": 4.86
+},
+"sunliferainbowmpfscheme|sunlifempfglobalbondfundclassb": {
+"2021": -3.46,
+"2022": -13.53,
+"2023": 5.04,
+"2024": -3.13,
+"2025": 5.07
+},
+"sunliferainbowmpfscheme|sunlifempfgloballowcarbonindexfund": {
+"2024": 13.92,
+"2025": 19.92
+},
+"sunliferainbowmpfscheme|sunlifempfgreaterchinaequityfundclassa": {
+"2021": -8.14,
+"2022": -27.83,
+"2023": -8.73,
+"2024": 12.23,
+"2025": 29.34
+},
+"sunliferainbowmpfscheme|sunlifempfgreaterchinaequityfundclassb": {
+"2021": -7.96,
+"2022": -27.68,
+"2023": -8.55,
+"2024": 12.46,
+"2025": 29.6
+},
+"sunliferainbowmpfscheme|sunlifempfgrowthfundclassa": {
+"2021": 2.39,
+"2022": -20.36,
+"2023": 3.97,
+"2024": 4.4,
+"2025": 16.25
+},
+"sunliferainbowmpfscheme|sunlifempfgrowthfundclassb": {
+"2021": 2.59,
+"2022": -20.2,
+"2023": 4.17,
+"2024": 4.61,
+"2025": 16.49
+},
+"sunliferainbowmpfscheme|sunlifempfhongkongdollarbondfundclassa": {
+"2021": -2.01,
+"2022": -9.54,
+"2023": 5.39,
+"2024": 2.1,
+"2025": 5.45
+},
+"sunliferainbowmpfscheme|sunlifempfhongkongdollarbondfundclassb": {
+"2021": -1.81,
+"2022": -9.36,
+"2023": 5.59,
+"2024": 2.24,
+"2025": 5.45
+},
+"sunliferainbowmpfscheme|sunlifempfhongkongequityfundclassa": {
+"2021": -10.09,
+"2022": -15.31,
+"2023": -16.73,
+"2024": 10.59,
+"2025": 25.11
+},
+"sunliferainbowmpfscheme|sunlifempfhongkongequityfundclassb": {
+"2021": -9.91,
+"2022": -15.14,
+"2023": -16.57,
+"2024": 10.82,
+"2025": 25.36
+},
+"sunliferainbowmpfscheme|sunlifempfincomefund": {},
+"sunliferainbowmpfscheme|sunlifempfmultisectorequityfundclassa": {
+"2021": 18.63,
+"2022": -20.25,
+"2023": 18.86,
+"2024": 11.51,
+"2025": 17.93
+},
+"sunliferainbowmpfscheme|sunlifempfmultisectorequityfundclassb": {
+"2021": 18.86,
+"2022": -20.09,
+"2023": 19.1,
+"2024": 11.73,
+"2025": 18.17
+},
+"sunliferainbowmpfscheme|sunlifempfrmbandhkdfundclassa": {
+"2021": 2.23,
+"2022": -3.94,
+"2023": 0.31,
+"2024": -0.41,
+"2025": 4.54
+},
+"sunliferainbowmpfscheme|sunlifempfrmbandhkdfundclassb": {
+"2021": 2.29,
+"2022": -3.9,
+"2023": 0.36,
+"2024": -0.36,
+"2025": 4.59
+},
+"sunliferainbowmpfscheme|sunlifempfstablefundclassa": {
+"2021": -1.73,
+"2022": -17.12,
+"2023": 4.43,
+"2024": -0.09,
+"2025": 8.71
+},
+"sunliferainbowmpfscheme|sunlifempfstablefundclassb": {
+"2021": -1.54,
+"2022": -16.95,
+"2023": 4.64,
+"2024": 0.11,
+"2025": 8.92
+},
+"sunliferainbowmpfscheme|sunlifempfus&hongkongequityfund": {
+"2024": 20.62,
+"2025": 21.39
+},
+"sunliferainbowmpfscheme|sunlifempfusequityfund": {
+"2024": 20.97,
+"2025": 12.88
+}
+}

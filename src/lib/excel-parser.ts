@@ -464,6 +464,26 @@ export async function parseExcelFile(
   const years = yearColumns.map((yc) => yc.year).sort((a, b) => a - b);
   const quarterlyKeys = quarterColumns.map((qc) => qc.key);
 
+  // 由表頭推得資料實際截至月份（例如「季度回報 (%) - 2026-Q4 (截到11月)」→ 11，
+  // 或「1-11月回報 (%) - 2026」→ 11），避免把 Q4 一律當作 12 月。
+  let quarterlyCutoffMonth: number | undefined;
+  const maxQuarter = Math.max(0, ...quarterlyKeys
+    .filter((k) => /-Q\d$/.test(k))
+    .map((k) => Number(k.split("-")[1].replace("Q", ""))));
+  for (const header of headers) {
+    const m = header.match(/(?:截到|1-)(\d{1,2})月/);
+    if (m) {
+      const month = Number(m[1]);
+      if (month >= 1 && month <= 12) {
+        quarterlyCutoffMonth = month;
+        break;
+      }
+    }
+  }
+  if (quarterlyCutoffMonth === undefined && maxQuarter > 0) {
+    quarterlyCutoffMonth = maxQuarter * 3;
+  }
+
   const dataset: Dataset = {
     fileName,
     uploadedAt: new Date().toISOString(),
@@ -474,6 +494,7 @@ export async function parseExcelFile(
     warnings: warnings.slice(0, 50), // limit warnings
     isSample: false,
     quarterlyKeys: quarterlyKeys.length > 0 ? quarterlyKeys : undefined,
+    quarterlyCutoffMonth,
   };
 
   return {

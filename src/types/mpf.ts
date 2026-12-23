@@ -27,6 +27,8 @@ export interface Dataset {
   isSample?: boolean;
   /** 資料集包含的季度期間 key 列表（例如 ["2026-Q1",...,"2026-Q4","2026-CUM"]）。 */
   quarterlyKeys?: string[];
+  /** 資料實際截至的月份（例如 11 表示截至 11 月）；由表頭「截到11月」／「1-11月回報」推得。 */
+  quarterlyCutoffMonth?: number;
 }
 
 export interface ReturnPeriod {

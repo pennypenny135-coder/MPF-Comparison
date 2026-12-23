@@ -58,7 +58,7 @@ export default function HomePage() {
         setDataset(ds);
         setViewMode(isQuarterly ? "quarterly" : "annual");
         if (isQuarterly) {
-          setSelectedPeriods(generateQuarterlyPeriods(ds.quarterlyKeys!));
+          setSelectedPeriods(generateQuarterlyPeriods(ds.quarterlyKeys!, ds.quarterlyCutoffMonth));
           setReturnMode("cumulative");
         } else {
           const defaults = generateDefaultPeriods(ds.years);
@@ -196,7 +196,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm text-slate-600 font-medium">回報視角：</span>
                 <button
-                  onClick={() => { setViewMode("quarterly"); setSelectedPeriods(generateQuarterlyPeriods(dataset.quarterlyKeys!)); setReturnMode("cumulative"); }}
+                  onClick={() => { setViewMode("quarterly"); setSelectedPeriods(generateQuarterlyPeriods(dataset.quarterlyKeys!, dataset.quarterlyCutoffMonth)); setReturnMode("cumulative"); }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${viewMode === "quarterly" ? "bg-blue-900 text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}`}
                 >每季回報</button>
                 <button
@@ -206,10 +206,8 @@ export default function HomePage() {
               </div>
             )}
 
-            {viewMode === "quarterly" && (
-              <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-blue-800 text-sm">
-                <strong>2026 每季回報</strong>：Q1–Q4 為<strong>當季回報</strong>（季尾單位價格 ÷ 上季尾單位價格 − 1）；Q1 以 2025 年 12 月作基準。Q4 只有 10–11 月（數據截至 11 月）。最後一欄<strong>累積回報</strong>為 2026 年 1 月至 11 月累計（11 月 ÷ 2025 年 12 月 − 1）。
-              </div>
+            {viewMode === "quarterly" && dataset.quarterlyKeys && (
+              <QuarterlyNote quarterKeys={dataset.quarterlyKeys} cutoffMonth={dataset.quarterlyCutoffMonth} />
             )}
 
             {viewMode === "annual" && (
@@ -234,4 +232,37 @@ export default function HomePage() {
 
 function KPICard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return <div className="bg-white rounded-xl border border-slate-200 shadow-sm px-4 py-3"><p className="text-xs text-slate-500 font-medium uppercase tracking-wide">{label}</p><p className="text-2xl font-bold text-blue-900 mt-1">{value}</p><p className="text-xs text-slate-400 mt-0.5">{sub}</p></div>;
+}
+
+/**
+ * 季度視角的說明文字，內容由資料集實際涵蓋的季度／月份動態產生，
+ * 避免把年份與截止月份寫死。
+ */
+function QuarterlyNote({ quarterKeys, cutoffMonth }: { quarterKeys: string[]; cutoffMonth?: number }) {
+  const quarterNums = quarterKeys
+    .filter((k) => /-Q\d$/.test(k))
+    .map((k) => Number(k.split("-")[1].replace("Q", "")))
+    .sort((a, b) => a - b);
+  const years = Array.from(new Set(quarterKeys.map((k) => k.split("-")[0])));
+
+  if (quarterNums.length === 0) return null;
+
+  const maxQuarter = quarterNums[quarterNums.length - 1];
+  const lastMonth = cutoffMonth ?? maxQuarter * 3;
+  const year = years[0];
+  const prevYear = Number(year) - 1;
+
+  const quarterList = quarterNums.map((q) => `Q${q}`).join("、");
+  // 若最後一季未足 3 個月（例：只有 10–11 月），額外說明
+  const partialNote =
+    lastMonth < maxQuarter * 3
+      ? `Q${maxQuarter} 只有 ${(maxQuarter - 1) * 3 + 1}–${lastMonth} 月（數據截至 ${lastMonth} 月）。`
+      : "";
+
+  return (
+    <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-blue-800 text-sm">
+      <strong>{year} 每季回報</strong>：{quarterList} 為<strong>當季回報</strong>（季尾單位價格 ÷ 上季尾單位價格 − 1）；Q1 以 {prevYear} 年 12 月作基準。
+      {partialNote}最後一欄<strong>累積回報</strong>為 {year} 年 1 月至 {lastMonth} 月累計（{lastMonth} 月 ÷ {prevYear} 年 12 月 − 1）。
+    </div>
+  );
 }

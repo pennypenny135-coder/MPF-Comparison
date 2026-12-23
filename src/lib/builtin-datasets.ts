@@ -27,11 +27,11 @@ export const BUILTIN_DATASETS: BuiltinDatasetDef[] = [
     note: "原始 Sample 資料，完整 2021–2025 曆年回報。",
   },
   {
-    id: "2026-01-11",
+    id: "2026",
     label: "2026 年 1–11 月",
-    fileName: "2026-01-11.xlsx",
-    url: "/data/2026-01-11.xlsx",
-    note: "保留 2021–2025 曆年回報，並加入 2026 年各季當季回報（季尾 ÷ 上季尾 − 1）及截至 11 月的累積回報。",
+    fileName: "2026.xlsx",
+    url: "/data/2026.xlsx",
+    note: "曆年回報取自積金局官方 Fund Information Table；每季當季回報＝季尾價格 ÷ 上季尾價格 − 1；累積回報＝最新月價格 ÷ 上一年 12 月價格 − 1。",
     defaultView: "quarterly",
   },
 ];

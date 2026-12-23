@@ -100,8 +100,25 @@ export function generateDefaultPeriods(years: number[]): ReturnPeriod[] {
 }
 
 // ─── Generate quarterly periods ──────────────────────────────────────────────
-/** 由 dataset 的 quarterlyKeys 生成季度期間，每個 key 一個 ReturnPeriod。 */
-export function generateQuarterlyPeriods(quarterKeys: string[]): ReturnPeriod[] {
+/**
+ * 由 dataset 的 quarterlyKeys 生成季度期間，每個 key 一個 ReturnPeriod。
+ *
+ * 截止月份由「已包含的季度數」推算，避免硬編碼：
+ *   Q1→3月, Q2→6月, Q3→9月, Q4→12月
+ * 若當年只到 Q3（9 月數據），Q4 不會出現，累積欄則標示「截至9月」。
+ */
+export function generateQuarterlyPeriods(
+  quarterKeys: string[],
+  cutoffMonth?: number
+): ReturnPeriod[] {
+  const quarterNums = quarterKeys
+    .filter((k) => /-Q\d$/.test(k))
+    .map((k) => Number(k.split("-")[1].replace("Q", "")))
+    .sort((a, b) => a - b);
+  const maxQuarter = quarterNums.length ? quarterNums[quarterNums.length - 1] : 0;
+  // 實際截止月份：優先由表頭推得（例如 Q4 只到 11 月），否則用季度推算（Q1=3, Q2=6…）
+  const lastMonth = cutoffMonth ?? maxQuarter * 3;
+
   return quarterKeys.map((key) => {
     const [y, q] = key.split("-");
     const year = Number(y);
@@ -111,17 +128,18 @@ export function generateQuarterlyPeriods(quarterKeys: string[]): ReturnPeriod[] 
         endYear: year,
         quarterKey: key,
         isCumulative: true,
-        label: "累積回報 (截至11月)",
+        label: `累積回報 (截至${lastMonth}月)`,
       };
     }
     const qNum = q.replace("Q", "");
-    // Q4 只有 10-11 月，標註「截到11月」
-    const suffix = qNum === "4" ? " (截到11月)" : "";
+    // 該季未足 3 個月時（例：只有 10–11 月）標註實際截止月份
+    const quarterEndMonth = Number(qNum) * 3;
+    const suffix = quarterEndMonth > lastMonth ? ` (截到${lastMonth}月)` : "";
     return {
       startYear: year,
       endYear: year,
       quarterKey: key,
-      label: `2026 Q${qNum}${suffix}`,
+      label: `${year} Q${qNum}${suffix}`,
     };
   });
 }

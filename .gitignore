@@ -18,3 +18,7 @@ next-env.d.ts
 # OS / editor
 .DS_Store
 *.swp
+
+# python
+__pycache__/
+*.pyc
